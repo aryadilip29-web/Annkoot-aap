@@ -16,7 +16,9 @@
 .admin-check input{width:auto!important}
 .field-help{color:var(--gray-500);font-size:.9rem;margin:10px 0 0}
 .page-builder-list{display:grid;gap:16px;margin:18px 0}
-.builder-card{border:1px solid rgba(0,0,0,.08);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+.builder-card{border:1px solid rgba(0,0,0,.08);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden;transition:all 0.3s ease}
+.builder-card.highlight-new{border-color:rgba(22,163,74,0.5);box-shadow:0 0 0 3px rgba(22,163,74,0.1),var(--shadow-md);animation:pulse-highlight 0.6s ease}
+@keyframes pulse-highlight{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 .builder-card-header{display:flex;justify-content:space-between;gap:12px;align-items:center;background:rgba(247,250,252,.95);padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.06);cursor:grab}
 .builder-card-title{font-weight:800;color:var(--gray-900)}
 .builder-card-actions{display:flex;flex-wrap:wrap;gap:8px}

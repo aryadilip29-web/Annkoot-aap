@@ -432,6 +432,8 @@
     initCodeEditors();
     initCssEditors();
     wireCodePreviewButtons();
+    // Wire up "Add Section Above" and "Add Section Below" buttons
+    wireSectionInsertButtons();
   }
 
   function sectionCard(section, index) {
@@ -450,6 +452,10 @@
       <div class="builder-card-body">
         ${sectionCommonFields(section)}
         ${sectionSpecificFields(section)}
+        <div class="section-insert-actions" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #e5e7eb; display: flex; gap: 8px; justify-content: center;">
+          <button type="button" class="btn-call add-section-above" style="font-size: 13px;">⬆️ Add Section Above</button>
+          <button type="button" class="btn-call add-section-below" style="font-size: 13px;">⬇️ Add Section Below</button>
+        </div>
       </div>
     </div>`;
   }
@@ -684,6 +690,110 @@
         if (window.confirm('Delete this FAQ?')) button.closest('.faq-row-mini')?.remove();
         markDirty();
       };
+    });
+  }
+
+  // Wire up "Add Section Above" and "Add Section Below" buttons
+  // Allows inserting new sections at specific positions instead of always at the end
+  function wireSectionInsertButtons() {
+    // Handle "Add Section Above" clicks
+    els.sections.querySelectorAll('.add-section-above').forEach((button) => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.section-card');
+        if (!card) return;
+        
+        // Get current sections and find the index of this card
+        const sections = collectSections();
+        const cardIndex = Array.from(els.sections.children).indexOf(card);
+        
+        // Show a simple menu to choose section type
+        showSectionTypeMenu((sectionType) => {
+          // Insert new section ABOVE current position using splice
+          sections.splice(cardIndex, 0, defaultSection(sectionType));
+          renderSections(sections);
+          markDirty();
+          
+          // Scroll to the newly added section
+          const newCard = els.sections.children[cardIndex];
+          if (newCard) {
+            newCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            newCard.classList.add('highlight-new');
+            setTimeout(() => newCard.classList.remove('highlight-new'), 2000);
+          }
+        });
+      });
+    });
+
+    // Handle "Add Section Below" clicks
+    els.sections.querySelectorAll('.add-section-below').forEach((button) => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.section-card');
+        if (!card) return;
+        
+        // Get current sections and find the index of this card
+        const sections = collectSections();
+        const cardIndex = Array.from(els.sections.children).indexOf(card);
+        
+        // Show a simple menu to choose section type
+        showSectionTypeMenu((sectionType) => {
+          // Insert new section BELOW current position using splice
+          sections.splice(cardIndex + 1, 0, defaultSection(sectionType));
+          renderSections(sections);
+          markDirty();
+          
+          // Scroll to the newly added section
+          const newCard = els.sections.children[cardIndex + 1];
+          if (newCard) {
+            newCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            newCard.classList.add('highlight-new');
+            setTimeout(() => newCard.classList.remove('highlight-new'), 2000);
+          }
+        });
+      });
+    });
+  }
+
+  // Show a menu to choose section type when adding above/below
+  function showSectionTypeMenu(callback) {
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: center; justify-content: center;';
+    
+    const menu = document.createElement('div');
+    menu.style.cssText = 'background: white; border-radius: 12px; padding: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 400px;';
+    
+    menu.innerHTML = `
+      <h3 style="margin: 0 0 16px; font-size: 18px; color: #1f2937;">Choose Section Type</h3>
+      <div style="display: grid; gap: 8px;">
+        <button type="button" class="btn-primary" data-section-type="richText" style="width: 100%; text-align: left;">📝 Content Section (Rich Text)</button>
+        <button type="button" class="btn-call" data-section-type="imageText" style="width: 100%; text-align: left;">🖼️ Image + Text</button>
+        <button type="button" class="btn-call" data-section-type="cta" style="width: 100%; text-align: left;">🎯 Call-to-Action (CTA)</button>
+        <button type="button" class="btn-call" data-section-type="faq" style="width: 100%; text-align: left;">❓ FAQ Section</button>
+        <button type="button" class="btn-call" data-section-type="form" style="width: 100%; text-align: left;">📋 Form Section</button>
+        <button type="button" class="btn-call" data-section-type="code" style="width: 100%; text-align: left;">💻 Raw HTML/CSS Code</button>
+        <button type="button" class="btn-secondary" data-action="cancel" style="width: 100%; margin-top: 8px;">Cancel</button>
+      </div>
+    `;
+    
+    overlay.appendChild(menu);
+    document.body.appendChild(overlay);
+    
+    // Handle button clicks
+    menu.querySelectorAll('button[data-section-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.sectionType;
+        document.body.removeChild(overlay);
+        callback(type);
+      });
+    });
+    
+    // Handle cancel
+    menu.querySelector('[data-action="cancel"]').addEventListener('click', () => {
+      document.body.removeChild(overlay);
+    });
+    
+    // Close on overlay click
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) document.body.removeChild(overlay);
     });
   }
 
