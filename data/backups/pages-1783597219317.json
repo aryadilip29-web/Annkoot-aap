@@ -1,0 +1,755 @@
+[
+  {
+    "id": "page-mrd6cgpq-g5mppl",
+    "title": "cattle Feed manufacturer",
+    "slug": "cattle-feed-manuacfturer",
+    "customPath": "/cattle-feed-manuacfturer",
+    "excerpt": "Annkoot Pashu Aahar",
+    "status": "published",
+    "author": "Admin",
+    "publishDate": "09/06/2026",
+    "featured": false,
+    "hero": {
+      "enabled": true,
+      "type": "slider",
+      "slides": [
+        {
+          "id": "slide-mrd6bwpf-1hpoze",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "India's Largest Cattle Feed Manufacturer",
+          "heading": "Annkoot Pashu Aahar",
+          "highlight": "test 1991",
+          "description": "Premium quality cattle feed for healthier animals and better milk productivity.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        },
+        {
+          "id": "slide-mrd6dpnh-cfueex",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "India's Largest Cattle Feed Manufacturer",
+          "heading": "Annkoot Pashu Aahar",
+          "highlight": "1212",
+          "description": "Premium quality cattle feed for healthier animals and better milk productivity.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        },
+        {
+          "id": "slide-mrd8chwp-achcur",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "India's Largest Cattle Feed Manufacturer",
+          "heading": "Annkoot Pashu Aahar",
+          "highlight": "",
+          "description": "Premium quality cattle feed for healthier animals and better milk productivity.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "section-mrd6bwpf-lbu6lw",
+        "type": "richText",
+        "name": "Content Section",
+        "enabled": true,
+        "heading": "Annkoot Pashu Aahar",
+        "subheading": "Best Cattle Feed Manufacturer in Jharkhand",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "full",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "content": "<p></p>"
+      },
+      {
+        "id": "section-mrdbaxh4-91a8ap",
+        "type": "richText",
+        "name": "Content Section",
+        "enabled": true,
+        "heading": "",
+        "subheading": "",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "boxed",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "content": "<p>Write your SEO content here.</p>"
+      }
+    ],
+    "seo": {
+      "title": "cattle Feed manufacturer",
+      "metaDescription": "Annkoot Pashu Aahar",
+      "focusKeyword": "",
+      "secondaryKeywords": "",
+      "canonicalUrl": "/cattl",
+      "robotsIndex": "index",
+      "robotsFollow": "follow",
+      "ogTitle": "cattle Feed manufacturer",
+      "ogDescription": "Annkoot Pashu Aahar",
+      "ogImage": "",
+      "twitterTitle": "cattle Feed manufacturer",
+      "twitterDescription": "Annkoot Pashu Aahar",
+      "twitterImage": ""
+    },
+    "schema": {
+      "webPage": true,
+      "article": false,
+      "breadcrumb": true,
+      "faqPage": true,
+      "organization": true,
+      "localBusiness": false,
+      "customJsonLd": ""
+    },
+    "relatedContent": {
+      "products": [
+        "multi-grain-chokar-hypro-milk-booster",
+        "regular-5000-pashu-aahar",
+        "Santulit-Pashu-aahar",
+        "teen-ikka-pashu-aahaar",
+        "super-shakti-pashu-aahar",
+        "dairy-bypass-pashu-aahar"
+      ],
+      "cities": [],
+      "blogs": [],
+      "pages": [],
+      "enabled": true
+    },
+    "createdAt": "2026-07-09T07:17:32.702Z",
+    "updatedAt": "2026-07-09T09:36:46.169Z",
+    "publishedAt": "2026-07-09T08:12:57.408Z",
+    "trashedAt": "",
+    "seoScore": {
+      "score": 25,
+      "wordCount": 5,
+      "focusKeywordUsage": 0,
+      "internalLinkCount": 0,
+      "imageAltWarnings": 0,
+      "headingWarnings": 0,
+      "warnings": [
+        "SEO title should usually be 30–60 characters.",
+        "Meta description should usually be 120–160 characters.",
+        "Content is short for a landing page.",
+        "Focus keyword was not found in the content.",
+        "Add at least one internal link."
+      ]
+    }
+  },
+  {
+    "id": "page-mrd6zc34-n9esvh",
+    "title": "Automated Test Page 20260709130519",
+    "slug": "test-page-20260709130519",
+    "customPath": "/test-page-20260709130519",
+    "excerpt": "This is a test page created by automation.",
+    "status": "published",
+    "author": "Admin",
+    "publishDate": "",
+    "featured": false,
+    "hero": {
+      "enabled": true,
+      "type": "single",
+      "slides": [
+        {
+          "id": "slide-20260709130519",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Test Image",
+          "badgeText": "Test Badge",
+          "heading": "Automated Test Page 20260709130519",
+          "highlight": "",
+          "description": "Demo hero slide",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Contact",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "section-20260709130519",
+        "type": "richText",
+        "name": "Intro",
+        "enabled": true,
+        "heading": "Introduction",
+        "subheading": "",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "boxed",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "content": "<p>This is an automated test content section. Testing page builder features.</p><p>More content for SEO assessment.</p>"
+      }
+    ],
+    "seo": {
+      "title": "Automated Test Page 20260709130519",
+      "metaDescription": "Automated test meta description.",
+      "focusKeyword": "test",
+      "secondaryKeywords": "automation",
+      "canonicalUrl": "/test-page-20260709130519",
+      "robotsIndex": "index",
+      "robotsFollow": "follow",
+      "ogTitle": "Automated Test Page 20260709130519",
+      "ogDescription": "OG description",
+      "ogImage": "",
+      "twitterTitle": "Automated Test Page 20260709130519",
+      "twitterDescription": "OG description",
+      "twitterImage": ""
+    },
+    "schema": {
+      "webPage": true,
+      "article": false,
+      "breadcrumb": true,
+      "faqPage": false,
+      "organization": true,
+      "localBusiness": false,
+      "customJsonLd": ""
+    },
+    "relatedContent": {
+      "products": [],
+      "cities": [],
+      "blogs": [],
+      "pages": [],
+      "enabled": false
+    },
+    "createdAt": "2026-07-09T07:35:19.792Z",
+    "updatedAt": "2026-07-09T07:35:20.171Z",
+    "publishedAt": "2026-07-09T07:35:20.171Z",
+    "trashedAt": "",
+    "seoScore": {
+      "score": 55,
+      "wordCount": 16,
+      "focusKeywordUsage": 2,
+      "internalLinkCount": 0,
+      "imageAltWarnings": 0,
+      "headingWarnings": 0,
+      "warnings": [
+        "Meta description should usually be 120–160 characters.",
+        "Content is short for a landing page.",
+        "Add at least one internal link."
+      ]
+    }
+  },
+  {
+    "id": "page-mrd74tj6-y7fbg4",
+    "title": "cattle Feed manufacturer",
+    "slug": "cattle-feed-manufacturer-in-bihar",
+    "customPath": "/cattle-feed-manufacturer-in-bihar",
+    "excerpt": "TSER",
+    "status": "draft",
+    "author": "Admin",
+    "publishDate": "09/06/2026",
+    "featured": false,
+    "hero": {
+      "enabled": true,
+      "type": "slider",
+      "slides": [
+        {
+          "id": "slide-mrd741b6-acogw2",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "India's Largest Cattle Feed Manufacturer",
+          "heading": "Annkoot Pashu Aahar",
+          "highlight": "",
+          "description": "Premium quality cattle feed for healthier animals and better milk productivity.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "section-mrd741b6-b9il17",
+        "type": "richText",
+        "name": "Content Section",
+        "enabled": true,
+        "heading": "",
+        "subheading": "",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "boxed",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "content": "<p>Write your SEO content here.</p>"
+      }
+    ],
+    "seo": {
+      "title": "cattle Feed manufacturer",
+      "metaDescription": "TSER",
+      "focusKeyword": "",
+      "secondaryKeywords": "",
+      "canonicalUrl": "/cattle-feed-manufacturer-",
+      "robotsIndex": "index",
+      "robotsFollow": "follow",
+      "ogTitle": "cattle Feed manufacturer",
+      "ogDescription": "TSER",
+      "ogImage": "",
+      "twitterTitle": "cattle Feed manufacturer",
+      "twitterDescription": "TSER",
+      "twitterImage": ""
+    },
+    "schema": {
+      "webPage": true,
+      "article": false,
+      "breadcrumb": true,
+      "faqPage": true,
+      "organization": true,
+      "localBusiness": false,
+      "customJsonLd": ""
+    },
+    "relatedContent": {
+      "products": [],
+      "cities": [],
+      "blogs": [],
+      "pages": [],
+      "enabled": true
+    },
+    "createdAt": "2026-07-09T07:39:35.682Z",
+    "updatedAt": "2026-07-09T07:39:43.149Z",
+    "publishedAt": "",
+    "trashedAt": "",
+    "seoScore": {
+      "score": 15,
+      "wordCount": 5,
+      "focusKeywordUsage": 0,
+      "internalLinkCount": 0,
+      "imageAltWarnings": 0,
+      "headingWarnings": 1,
+      "warnings": [
+        "SEO title should usually be 30–60 characters.",
+        "Meta description should usually be 120–160 characters.",
+        "Content is short for a landing page.",
+        "Focus keyword was not found in the content.",
+        "Add at least one internal link.",
+        "Add section headings to improve structure."
+      ]
+    }
+  },
+  {
+    "id": "page-mrd7tkjt-pzfnfi",
+    "title": "Test Page",
+    "slug": "test-page",
+    "customPath": "/test-page",
+    "excerpt": "",
+    "status": "published",
+    "author": "Admin",
+    "publishDate": "",
+    "featured": false,
+    "hero": {
+      "enabled": false,
+      "type": "slider",
+      "slides": [
+        {
+          "id": "slide-mrd8ai33-uypbhf",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "India's Largest Cattle Feed Manufacturer",
+          "heading": "Annkoot Pashu Aahar",
+          "highlight": "",
+          "description": "Premium quality cattle feed for healthier animals and better milk productivity.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "section-mrd7tkju-e65wae",
+        "type": "richText",
+        "name": "Content Section",
+        "enabled": true,
+        "heading": "",
+        "subheading": "",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "boxed",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "content": "<p>hello</p>"
+      }
+    ],
+    "seo": {
+      "title": "Test Page",
+      "metaDescription": "",
+      "focusKeyword": "",
+      "secondaryKeywords": "",
+      "canonicalUrl": "/test-page",
+      "robotsIndex": "index",
+      "robotsFollow": "follow",
+      "ogTitle": "Test Page",
+      "ogDescription": "",
+      "ogImage": "",
+      "twitterTitle": "Test Page",
+      "twitterDescription": "",
+      "twitterImage": ""
+    },
+    "schema": {
+      "webPage": true,
+      "article": false,
+      "breadcrumb": true,
+      "faqPage": true,
+      "organization": true,
+      "localBusiness": false,
+      "customJsonLd": ""
+    },
+    "relatedContent": {
+      "products": [],
+      "cities": [],
+      "blogs": [],
+      "pages": [],
+      "enabled": true
+    },
+    "createdAt": "2026-07-09T07:58:50.441Z",
+    "updatedAt": "2026-07-09T08:12:08.683Z",
+    "publishedAt": "2026-07-09T08:12:08.683Z",
+    "trashedAt": "",
+    "seoScore": {
+      "score": 15,
+      "wordCount": 1,
+      "focusKeywordUsage": 0,
+      "internalLinkCount": 0,
+      "imageAltWarnings": 0,
+      "headingWarnings": 1,
+      "warnings": [
+        "SEO title should usually be 30–60 characters.",
+        "Meta description should usually be 120–160 characters.",
+        "Content is short for a landing page.",
+        "Focus keyword was not found in the content.",
+        "Add at least one internal link.",
+        "Add section headings to improve structure."
+      ]
+    }
+  },
+  {
+    "id": "page-mrdbch9l-6v6ztv",
+    "title": "Cattle Feed Dealership",
+    "slug": "cattle-feed-dealership",
+    "customPath": "/cattle-feed-dealership",
+    "excerpt": "Annkoot pashu Aahar",
+    "status": "published",
+    "author": "Annkoot Pashu Aahar",
+    "publishDate": "09/06/2026",
+    "featured": true,
+    "hero": {
+      "enabled": true,
+      "type": "slider",
+      "slides": [
+        {
+          "id": "slide-mrdbc8e1-rwotot",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "India's Largest Cattle Feed Manufacturer",
+          "heading": "Annkoot Pashu Aahar",
+          "highlight": "Cattle Feed Dealership In India",
+          "description": "Premium quality cattle feed for healthier animals and better milk productivity.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "section-mrdbc8e1-vjtr0f",
+        "type": "richText",
+        "name": "Content Section",
+        "enabled": true,
+        "heading": "",
+        "subheading": "",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "boxed",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "content": "<p>Write your SEO content here.</p>"
+      },
+      {
+        "id": "section-mrdcgqtz-i1e23m",
+        "type": "richText",
+        "name": "Content Section",
+        "enabled": true,
+        "heading": "",
+        "subheading": "",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "boxed",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "content": "<p>Write your SEO content here.</p>"
+      }
+    ],
+    "seo": {
+      "title": "Cattle Feed Dealership",
+      "metaDescription": "Annkoot pashu Aahar",
+      "focusKeyword": "Cattle feed dealership",
+      "secondaryKeywords": "cattle feed Ditrubotorship",
+      "canonicalUrl": "/Cattle-Feed-Dealership",
+      "robotsIndex": "index",
+      "robotsFollow": "follow",
+      "ogTitle": "Cattle Feed Dealership",
+      "ogDescription": "Annkoot pashu Aahar",
+      "ogImage": "",
+      "twitterTitle": "Cattle Feed Dealership",
+      "twitterDescription": "Annkoot pashu Aahar",
+      "twitterImage": ""
+    },
+    "schema": {
+      "webPage": true,
+      "article": false,
+      "breadcrumb": true,
+      "faqPage": true,
+      "organization": true,
+      "localBusiness": false,
+      "customJsonLd": ""
+    },
+    "relatedContent": {
+      "products": [],
+      "cities": [],
+      "blogs": [],
+      "pages": [],
+      "enabled": true
+    },
+    "createdAt": "2026-07-09T09:37:31.497Z",
+    "updatedAt": "2026-07-09T11:05:52.019Z",
+    "publishedAt": "2026-07-09T10:11:03.957Z",
+    "trashedAt": "",
+    "seoScore": {
+      "score": 15,
+      "wordCount": 10,
+      "focusKeywordUsage": 0,
+      "internalLinkCount": 0,
+      "imageAltWarnings": 0,
+      "headingWarnings": 1,
+      "warnings": [
+        "SEO title should usually be 30–60 characters.",
+        "Meta description should usually be 120–160 characters.",
+        "Content is short for a landing page.",
+        "Focus keyword was not found in the content.",
+        "Add at least one internal link.",
+        "Add section headings to improve structure."
+      ]
+    }
+  },
+  {
+    "id": "page-mrdensw5-hl7c48",
+    "title": "Annkoot Pashu Aahar — Best Cattle Feed Manufacturer in Jharkhand",
+    "slug": "cattle-feed-manufacturer-in-jharkhand",
+    "customPath": "/cattle-feed-manufacturer-in-jharkhand",
+    "excerpt": "Annkoot Pashu Aahr",
+    "status": "published",
+    "author": "Admin",
+    "publishDate": "09/06/2026",
+    "featured": false,
+    "hero": {
+      "enabled": true,
+      "type": "slider",
+      "slides": [
+        {
+          "id": "slide-mrden2b0-er4kct",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "Trusted cattle feed Manfucaturer, Since 1991",
+          "heading": "Leading Cattle feed Manufacturer In Jharkhand",
+          "highlight": "cattle feed manufacturer in Jharkhand",
+          "description": "Premium, scientifically-formulated cattle feed Suppleirs in Jharkhand. We Produce Result Oriented and 100% Organic cattle feed,  specially designed for higher milk yield, better immunity and lowest cost per litre. Serving Ranchi, Dhanbad, Bokaro, Hazaribagh & every dairy farmer of Jharkhand.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#BD4F6C",
+          "overlayOpacity": 0.25
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "section-mrden2b0-1n4d1r",
+        "type": "richText",
+        "name": "Market protential",
+        "enabled": true,
+        "heading": "",
+        "subheading": "",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "full",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "potential",
+          "sectionId": "potential-market"
+        },
+        "content": "\n\n\n  \n  \n  Status Bar Section\n  \n\n\n\n  \n    <div class=\"status-container\">\n      \n      <div class=\"status-item\">\n        <div class=\"status-value\">5,000 <span class=\"unit\">MT</span></div>\n        <div class=\"status-label\">Weekly Production Capacity</div>\n      </div>\n      \n      <div class=\"status-divider\"></div>\n\n      <div class=\"status-item\">\n        <div class=\"status-value\">5+1</div>\n        <div class=\"status-label\">Products <span class=\"sub-label\">From Budget to Dairy Bypass</span></div>\n      </div>\n      \n      <div class=\"status-divider\"></div>\n\n      <div class=\"status-item\">\n        <div class=\"status-value highlight-text\">Jharkhand Wide</div>\n        <div class=\"status-label locations\">\n          <span class=\"location-tag\">Ranchi</span> • \n          <span class=\"location-tag\">Dhanbad</span> • \n          <span class=\"location-tag\">Bokaro</span> • \n          <span class=\"location-more\">More..</span>\n        </div>\n      </div>\n\n    </div>\n  \n\n\n"
+      },
+      {
+        "id": "section-mrdfaabv-nvmfap",
+        "type": "imageText",
+        "name": "imageText",
+        "enabled": true,
+        "heading": "",
+        "subheading": "",
+        "headingAlignment": "center",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "boxed",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "layout": "imageLeft",
+        "image": "/images/multi-grain-chokar.webp",
+        "mobileImage": "",
+        "altText": "",
+        "content": "<p>&lt;style&gt;</p><p>&nbsp; .faq-section {</p><p>&nbsp; &nbsp; background: #E8F5E9;</p><p>&nbsp; &nbsp; padding: 20px;</p><p>&nbsp; &nbsp; border-radius: 12px;</p><p>&nbsp; &nbsp; box-shadow: 0 2px 8px rgba(0,0,0,0.1);</p><p>&nbsp; &nbsp; font-family: Arial, sans-serif;</p><p>&nbsp; &nbsp; margin: 30px auto;</p><p>&nbsp; &nbsp; max-width: 800px;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; .faq-section h2 {</p><p>&nbsp; &nbsp; text-align: center;</p><p>&nbsp; &nbsp; color: #2E7D32;</p><p>&nbsp; &nbsp; margin-bottom: 25px;</p><p>&nbsp; &nbsp; font-size: 1.6rem;</p><p>&nbsp; &nbsp; margin-top: 0;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; .faq-item {</p><p>&nbsp; &nbsp; background: #ffffff;</p><p>&nbsp; &nbsp; border-radius: 10px;</p><p>&nbsp; &nbsp; margin-bottom: 12px;</p><p>&nbsp; &nbsp; box-shadow: 0 1px 5px rgba(0,0,0,0.08);</p><p>&nbsp; &nbsp; overflow: hidden;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; /* Clickable Area for Tracking &amp; Interaction */</p><p>&nbsp; .faq-item summary {</p><p>&nbsp; &nbsp; font-weight: bold;</p><p>&nbsp; &nbsp; color: #1B5E20;</p><p>&nbsp; &nbsp; padding: 15px;</p><p>&nbsp; &nbsp; cursor: pointer;</p><p>&nbsp; &nbsp; list-style: none;</p><p>&nbsp; &nbsp; display: flex;</p><p>&nbsp; &nbsp; justify-content: space-between;</p><p>&nbsp; &nbsp; align-items: center;</p><p>&nbsp; &nbsp; outline: none;</p><p>&nbsp; &nbsp; transition: background 0.3s ease;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; .faq-item summary:hover {</p><p>&nbsp; &nbsp; background: #f1f8f1;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; /* Custom indicator (+ / -) */</p><p>&nbsp; .faq-item summary::after {</p><p>&nbsp; &nbsp; content: '+';</p><p>&nbsp; &nbsp; font-size: 1.2rem;</p><p>&nbsp; &nbsp; color: #2E7D32;</p><p>&nbsp; &nbsp; transition: transform 0.3s ease;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; /* When open */</p><p>&nbsp; .faq-item[open] summary::after {</p><p>&nbsp; &nbsp; content: '−';</p><p>&nbsp; &nbsp; transform: rotate(180deg);</p><p>&nbsp; }</p><p><br></p><p>&nbsp; .faq-item[open] summary {</p><p>&nbsp; &nbsp; border-bottom: 1px solid #eee;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; /* The Answer styling */</p><p>&nbsp; .faq-a {</p><p>&nbsp; &nbsp; color: #333;</p><p>&nbsp; &nbsp; font-size: 0.95rem;</p><p>&nbsp; &nbsp; line-height: 1.6;</p><p>&nbsp; &nbsp; padding: 15px;</p><p>&nbsp; &nbsp; background: #fafafa;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; .faq-a a {</p><p>&nbsp; &nbsp; color: #2E7D32;</p><p>&nbsp; &nbsp; font-weight: bold;</p><p>&nbsp; &nbsp; text-decoration: none;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; .faq-a a:hover {</p><p>&nbsp; &nbsp; text-decoration: underline;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; /* Removes default arrow in Safari */</p><p>&nbsp; .faq-item summary::-webkit-details-marker {</p><p>&nbsp; &nbsp; display: none;</p><p>&nbsp; }</p><p><br></p><p>&nbsp; @media (max-width: 600px) {</p><p>&nbsp; &nbsp; .faq-section h2 { font-size: 1.4rem; }</p><p>&nbsp; &nbsp; .faq-a { font-size: 0.9rem; }</p><p>&nbsp; }</p><p>&lt;/style&gt;</p><p><br></p><p>&lt;div class=\"faq-section\"&gt;</p><p>&nbsp; &lt;h2&gt;Frequently Asked Questions (FAQ)&lt;/h2&gt;</p><p><br></p><p>&nbsp; &lt;details class=\"faq-item\" id=\"faq-q1\"&gt;</p><p>&nbsp; &nbsp; &lt;summary class=\"faq-click-trigger\"&gt;Q1. What is Multi Grain Chokar?&lt;/summary&gt;</p><p>&nbsp; &nbsp; &lt;div class=\"faq-a\"&gt;Multi Grain Chokar is a premium-quality cattle feed made from natural grains like maize, barley, mustard cake, and pulses. It improves milk yield and animal health.&lt;/div&gt;</p><p>&nbsp; &lt;/details&gt;</p><p><br></p><p>&nbsp; &lt;details class=\"faq-item\" id=\"faq-q2\"&gt;</p><p>&nbsp; &nbsp; &lt;summary class=\"faq-click-trigger\"&gt;Q2. How does it increase milk production?&lt;/summary&gt;</p><p>&nbsp; &nbsp; &lt;div class=\"faq-a\"&gt;It provides a balanced mix of protein, fiber, and energy that supports digestion and metabolism. Visible results are seen within 24–48 hours.&lt;/div&gt;</p><p>&nbsp; &lt;/details&gt;</p><p><br></p><p>&nbsp; &lt;details class=\"faq-item\" id=\"faq-q3\"&gt;</p><p>&nbsp; &nbsp; &lt;summary class=\"faq-click-trigger\"&gt;Q3. Is it 100% organic?&lt;/summary&gt;</p><p>&nbsp; &nbsp; &lt;div class=\"faq-a\"&gt;Yes. It is made from natural ingredients and contains no harmful chemicals or urea.&lt;/div&gt;</p><p>&nbsp; &lt;/details&gt;</p><p><br></p><p>&nbsp; &lt;details class=\"faq-item\" id=\"faq-q4\"&gt;</p><p>&nbsp; &nbsp; &lt;summary class=\"faq-click-trigger\"&gt;Q4. Who manufactures it?&lt;/summary&gt;</p><p>&nbsp; &nbsp; &lt;div class=\"faq-a\"&gt;Manufactured by &lt;strong&gt;Annkoot Pashu Aahar (Kabir Oil Mills)&lt;/strong&gt;, Uttar Pradesh, with 30+ years of experience and 5000 MT monthly production capacity.&lt;/div&gt;</p><p>&nbsp; &lt;/details&gt;</p><p><br></p><p>&nbsp; &lt;details class=\"faq-item\" id=\"faq-q5\"&gt;</p><p>&nbsp; &nbsp; &lt;summary class=\"faq-click-trigger\"&gt;Q5. What are the main ingredients?&lt;/summary&gt;</p><p>&nbsp; &nbsp; &lt;div class=\"faq-a\"&gt;Maize, Barley, Mustard Cake, Cottonseed Cake, Pulses, Wheat Bran, Pea Husk, and Minerals.&lt;/div&gt;</p><p>&nbsp; &lt;/details&gt;</p><p><br></p><p>&nbsp; &lt;details class=\"faq-item\" id=\"faq-q6\"&gt;</p><p>&nbsp; &nbsp; &lt;summary class=\"faq-click-trigger\"&gt;Q6. What is the nutritional value?&lt;/summary&gt;</p><p>&nbsp; &nbsp; &lt;div class=\"faq-a\"&gt;</p><p>&nbsp; &nbsp; &nbsp; Protein: 20–22% | Fiber: 10–12% | Fat: 3–4% &lt;br&gt;</p><p>&nbsp; &nbsp; &nbsp; Energy: 2500–2800 kcal/kg | Moisture: ≤12%</p><p>&nbsp; &nbsp; &lt;/div&gt;</p><p>&nbsp; &lt;/details&gt;</p><p><br></p><p>&nbsp; &lt;details class=\"faq-item\" id=\"faq-q7\"&gt;</p><p>&nbsp; &nbsp; &lt;summary class=\"faq-click-trigger\"&gt;Q7. How can I apply for a dealership?&lt;/summary&gt;</p><p>&nbsp; &nbsp; &lt;div class=\"faq-a\"&gt;</p><p>&nbsp; &nbsp; &nbsp; Join our 1500+ dealer network today! &lt;br&gt;&lt;br&gt;</p><p>&nbsp; &nbsp; &nbsp; &lt;a href=\"#multigrainform\"&gt;Apply for Dealership&lt;/a&gt;</p><p>&nbsp; &nbsp; &lt;/div&gt;</p><p>&nbsp; &lt;/details&gt;</p><p><br></p><p>&nbsp; &lt;details class=\"faq-item\" id=\"faq-q8\"&gt;</p><p>&nbsp; &nbsp; &lt;summary class=\"faq-click-trigger\"&gt;Q8. How can I contact for more details?&lt;/summary&gt;</p><p>&nbsp; &nbsp; &lt;div class=\"faq-a\"&gt;</p><p>&nbsp; &nbsp; &nbsp; &lt;strong&gt;Toll-Free:&lt;/strong&gt; 1800 123 9233&lt;br&gt;</p><p>&nbsp; &nbsp; &nbsp; &lt;strong&gt;Mobile:&lt;/strong&gt; +91 9453615501 / +91 9795988988&lt;br&gt;</p><p>&nbsp; &nbsp; &nbsp; &lt;strong&gt;Website:&lt;/strong&gt; &lt;a href=\"https://www.annkootpashuahar.com\" target=\"_blank\" rel=\"noopener\"&gt;www.annkootpashuahar.com&lt;/a&gt;</p><p>&nbsp; &nbsp; &lt;/div&gt;</p><p>&nbsp; &lt;/details&gt;</p><p>&lt;/div&gt;</p><p><br></p><p><br></p>",
+        "buttonText": "Know More",
+        "buttonUrl": "/products",
+        "background": ""
+      }
+    ],
+    "seo": {
+      "title": "Annkoot Pashu Aahar — Best Cattle Feed Manufacturer in Jharkhand",
+      "metaDescription": "Annkoot Pashu A",
+      "focusKeyword": "",
+      "secondaryKeywords": "",
+      "canonicalUrl": "/cattle-feed-manufacturer-in-jharkhand",
+      "robotsIndex": "index",
+      "robotsFollow": "follow",
+      "ogTitle": "Annkoot Pashu Aahar — Best Cattle Feed Manufacturer in Jharkhand",
+      "ogDescription": "Annkoot Pashu A",
+      "ogImage": "",
+      "twitterTitle": "Annkoot Pashu Aahar — Best Cattle Feed Manufacturer in Jharkhand",
+      "twitterDescription": "Annkoot Pashu A",
+      "twitterImage": ""
+    },
+    "schema": {
+      "webPage": true,
+      "article": false,
+      "breadcrumb": true,
+      "faqPage": true,
+      "organization": true,
+      "localBusiness": false,
+      "customJsonLd": ""
+    },
+    "relatedContent": {
+      "products": [],
+      "cities": [],
+      "blogs": [],
+      "pages": [],
+      "enabled": true
+    },
+    "createdAt": "2026-07-09T11:10:18.629Z",
+    "updatedAt": "2026-07-09T11:38:48.319Z",
+    "publishedAt": "2026-07-09T11:14:58.344Z",
+    "trashedAt": "",
+    "seoScore": {
+      "score": 35,
+      "wordCount": 671,
+      "focusKeywordUsage": 0,
+      "internalLinkCount": 0,
+      "imageAltWarnings": 0,
+      "headingWarnings": 1,
+      "warnings": [
+        "SEO title should usually be 30–60 characters.",
+        "Meta description should usually be 120–160 characters.",
+        "Focus keyword was not found in the content.",
+        "Add at least one internal link.",
+        "Add section headings to improve structure."
+      ]
+    }
+  }
+]

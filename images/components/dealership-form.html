@@ -1,0 +1,114 @@
+<!-- Dealership Lead Enquiry Form Component -->
+<div class="dealership-form-container" id="dealershipFormContainer">
+  <div class="dealership-lead-form-wrap">
+    <div class="dealership-lead-header">
+      <h3 class="dealership-lead-title">डीलरशिप के लिए आवेदन करें</h3>
+      <p class="dealership-lead-subtitle">Annkoot Pashu Aahar के डीलरशिप नेटवर्क से जुड़ें</p>
+    </div>
+    <form class="dealership-lead-form" id="dealershipLeadForm" novalidate>
+      <div class="dealership-lead-row">
+        <div class="dealership-lead-field">
+          <label for="dealershipName" class="dealership-lead-label">नाम <span class="dealership-lead-required">*</span></label>
+          <input type="text" id="dealershipName" name="name" class="dealership-lead-input" placeholder="अपना नाम लिखें" required autocomplete="name">
+          <span class="dealership-lead-error" id="dealershipNameError"></span>
+        </div>
+        <div class="dealership-lead-field">
+          <label for="dealershipMobile" class="dealership-lead-label">मोबाइल नंबर <span class="dealership-lead-required">*</span></label>
+          <input type="tel" id="dealershipMobile" name="mobile" class="dealership-lead-input" placeholder="10 अंकों का मोबाइल नंबर" required maxlength="10" inputmode="numeric" autocomplete="tel">
+          <span class="dealership-lead-error" id="dealershipMobileError"></span>
+        </div>
+      </div>
+
+      <div class="dealership-lead-row">
+        <div class="dealership-lead-field">
+          <label for="dealershipWhatsapp" class="dealership-lead-label">WhatsApp नंबर <span class="dealership-lead-required">*</span></label>
+          <input type="tel" id="dealershipWhatsapp" name="whatsapp" class="dealership-lead-input" placeholder="10 अंकों का WhatsApp नंबर" required maxlength="10" inputmode="numeric" autocomplete="tel">
+          <span class="dealership-lead-error" id="dealershipWhatsappError"></span>
+        </div>
+        <div class="dealership-lead-field">
+          <label for="dealershipCity" class="dealership-lead-label">सिटी <span class="dealership-lead-required">*</span></label>
+          <input type="text" id="dealershipCity" name="city" class="dealership-lead-input" placeholder="अपना शहर लिखें" required autocomplete="address-level2">
+          <span class="dealership-lead-error" id="dealershipCityError"></span>
+        </div>
+      </div>
+
+      <div class="dealership-lead-row">
+        <div class="dealership-lead-field">
+          <label for="dealershipState" class="dealership-lead-label">स्टेट <span class="dealership-lead-required">*</span></label>
+          <select id="dealershipState" name="state" class="dealership-lead-input dealership-lead-select" required>
+            <option value="">स्टेट चुनें</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+            <option value="Assam">Assam</option>
+            <option value="Bihar" selected>Bihar</option>
+            <option value="Chhattisgarh">Chhattisgarh</option>
+            <option value="Goa">Goa</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Haryana">Haryana</option>
+            <option value="Himachal Pradesh">Himachal Pradesh</option>
+            <option value="Jharkhand">Jharkhand</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Manipur">Manipur</option>
+            <option value="Meghalaya">Meghalaya</option>
+            <option value="Mizoram">Mizoram</option>
+            <option value="Nagaland">Nagaland</option>
+            <option value="Odisha">Odisha</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Sikkim">Sikkim</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Tripura">Tripura</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Uttarakhand">Uttarakhand</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+            <option value="Ladakh">Ladakh</option>
+          </select>
+          <span class="dealership-lead-error" id="dealershipStateError"></span>
+        </div>
+        <div class="dealership-lead-field">
+          <label for="dealershipPincode" class="dealership-lead-label">पिनकोड <span class="dealership-lead-required">*</span></label>
+          <input type="tel" id="dealershipPincode" name="pincode" class="dealership-lead-input" placeholder="6 अंकों का पिनकोड" required maxlength="6" inputmode="numeric" autocomplete="postal-code">
+          <span class="dealership-lead-error" id="dealershipPincodeError"></span>
+        </div>
+      </div>
+
+      <div class="dealership-lead-row">
+        <div class="dealership-lead-field">
+          <label for="dealershipOccupation" class="dealership-lead-label">वर्तमान में आप क्या करते हैं? <span class="dealership-lead-required">*</span></label>
+          <select id="dealershipOccupation" name="occupation" class="dealership-lead-input dealership-lead-select" required>
+            <option value="">चुनें</option>
+            <option value="व्यापार">व्यापार</option>
+            <option value="पशु आहार का व्यापार">पशु आहार का व्यापार</option>
+            <option value="डेयरी व्यवसाय">डेयरी व्यवसाय</option>
+            <option value="किसान">किसान</option>
+            <option value="नौकरी">नौकरी</option>
+            <option value="अन्य">अन्य</option>
+          </select>
+          <span class="dealership-lead-error" id="dealershipOccupationError"></span>
+        </div>
+      </div>
+
+      <div class="dealership-lead-checkbox-row">
+        <label class="dealership-lead-checkbox-label">
+          <input type="checkbox" id="dealershipSameNumber" class="dealership-lead-checkbox">
+          <span>मोबाइल नंबर और WhatsApp नंबर एक ही है</span>
+        </label>
+      </div>
+
+      <button type="submit" class="dealership-lead-button" id="dealershipSubmitBtn">
+        <span class="dealership-lead-button-text">Apply Now</span>
+        <span class="dealership-lead-button-loader" hidden>
+          <span class="dealership-lead-spinner"></span> भेज रहे हैं...
+        </span>
+      </button>
+
+      <div class="dealership-lead-message" id="dealershipFormMessage"></div>
+    </form>
+  </div>
+</div>

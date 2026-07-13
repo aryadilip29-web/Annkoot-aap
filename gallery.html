@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Annkoot Pashu Aahar</title>
+  <meta name="description" content="Explore Annkoot gallery featuring products, operations, and field moments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/gallery.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <section class="hero-section gallery-hero" id="galleryHero">
+    <div class="grain-texture"></div>
+    <div class="hero-carousel" id="galleryHeroCarousel"></div>
+    <div class="hero-nav">
+      <button class="hero-arrow gallery-prev" aria-label="Previous">‹</button>
+      <div class="hero-dots" id="galleryHeroDots"></div>
+      <button class="hero-arrow gallery-next" aria-label="Next">›</button>
+    </div>
+  </section>
+
+  <main>
+    <section class="section-wrap">
+      <div class="section-header">
+        <div class="badge"><span class="badge-icon">🖼️</span><span class="badge-text">Media Gallery</span></div>
+        <h2 class="section-title">Moments From <span class="title-highlight">Products To Fields</span></h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <div style="text-align:center;margin-top:40px;">
+        <button type="button" class="dealership-apply-trigger" data-dealership-form-trigger>Apply For Dealership</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImage" src="" alt="Gallery preview">
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <link rel="stylesheet" href="/css/dealership-form.css">
+  <script src="/js/site-config.js"></script>
+  <script src="/js/gallery.js"></script>
+  <script src="/js/dealership-form.js"></script>
+</body>
+</html>

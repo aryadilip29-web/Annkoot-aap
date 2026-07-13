@@ -1,0 +1,22 @@
+{
+  "name": "annkoot-pashu-aahar-site",
+  "version": "1.0.0",
+  "description": "Node.js version of the Annkoot Pashu Aahar website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "website"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.10.1"
+  }
+}

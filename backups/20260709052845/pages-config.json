@@ -1,0 +1,181 @@
+{
+  "home": {
+    "id": "home",
+    "title": "Home",
+    "slug": "home",
+    "url": "index.html",
+    "metaDescription": "Annkoot Pashu Aahar - Largest Cattle Feed Manufacturer Since 1991",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "url": "index.html"
+      }
+    ],
+    "sections": [
+      {
+        "id": "hero",
+        "title": "Hero Section",
+        "content": "Welcome to Annkoot Pashu Aahar - Largest Cattle Feed Manufacturer Since 1991. We provide premium quality livestock feed with 1500+ dealers nationwide and 5000 MT weekly production capacity.",
+        "images": [
+          "/images/hero-banner.jpg",
+          "/images/feed-sample.jpg",
+          "/images/cattle.jpg"
+        ]
+      },
+      {
+        "id": "about",
+        "title": "About Us",
+        "content": "",
+        "images": []
+      },
+      {
+        "id": "products",
+        "title": "Products",
+        "content": "",
+        "images": []
+      },
+      {
+        "id": "section-1782868076082",
+        "title": "New Section",
+        "content": "",
+        "images": []
+      },
+      {
+        "id": "section-1782868078188",
+        "title": "New Section",
+        "content": "",
+        "images": []
+      },
+      {
+        "id": "section-1782868079343",
+        "title": "New Section",
+        "content": "",
+        "images": []
+      },
+      {
+        "id": "section-1782868080134",
+        "title": "New Section",
+        "content": "",
+        "images": []
+      }
+    ]
+  },
+  "products": {
+    "id": "products",
+    "title": "Products",
+    "slug": "products",
+    "url": "products.html",
+    "metaDescription": "Explore Annkoot Pashu Aahar product range",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "url": "index.html"
+      },
+      {
+        "label": "Products",
+        "url": "products.html"
+      }
+    ],
+    "sections": [
+      {
+        "id": "hero",
+        "title": "Hero Section",
+        "content": "",
+        "images": []
+      },
+      {
+        "id": "productsList",
+        "title": "Products List",
+        "content": "",
+        "images": []
+      }
+    ]
+  },
+  "about": {
+    "id": "about",
+    "title": "About",
+    "slug": "about",
+    "url": "about.html",
+    "metaDescription": "About Annkoot Pashu Aahar",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "url": "index.html"
+      },
+      {
+        "label": "About",
+        "url": "about.html"
+      }
+    ],
+    "sections": [
+      {
+        "id": "hero",
+        "title": "Hero Section",
+        "content": "",
+        "images": []
+      },
+      {
+        "id": "history",
+        "title": "History",
+        "content": "test",
+        "images": []
+      }
+    ]
+  },
+  "dealership": {
+    "id": "dealership",
+    "title": "Dealership",
+    "slug": "dealership",
+    "url": "dealership.html",
+    "metaDescription": "Dealership opportunities",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "url": "index.html"
+      },
+      {
+        "label": "Dealership",
+        "url": "dealership.html"
+      }
+    ],
+    "sections": [
+      {
+        "id": "hero",
+        "title": "Hero Section",
+        "content": "",
+        "images": []
+      },
+      {
+        "id": "benefits",
+        "title": "Benefits",
+        "content": "",
+        "images": []
+      }
+    ]
+  },
+  "gallery": {
+    "id": "gallery",
+    "title": "Gallery",
+    "slug": "gallery",
+    "url": "gallery.html",
+    "metaDescription": "Gallery",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "url": "index.html"
+      },
+      {
+        "label": "Gallery",
+        "url": "gallery.html"
+      }
+    ],
+    "sections": [
+      {
+        "id": "gallery",
+        "title": "Gallery",
+        "content": "",
+        "images": []
+      }
+    ]
+  }
+}

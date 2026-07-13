@@ -1,0 +1,52 @@
+[
+  {
+    "id": "evt-mrhf0twb-6o2vvv",
+    "eventName": "PageView",
+    "eventType": "auto",
+    "pixelIds": [
+      "1234567890123456"
+    ],
+    "url": "http://localhost:3000/",
+    "referrer": "",
+    "params": {
+      "title": "Home"
+    },
+    "userAgent": "curl/7.88.1",
+    "ip": "127.0.0.1",
+    "createdAt": "2026-07-12T06:31:31.163Z"
+  },
+  {
+    "id": "evt-mrhf0twn-6emmnz",
+    "eventName": "Lead",
+    "eventType": "auto",
+    "pixelIds": [
+      "1234567890123456"
+    ],
+    "url": "http://localhost:3000/dealership",
+    "referrer": "",
+    "params": {
+      "form_name": "dealership",
+      "phone": "+919999"
+    },
+    "userAgent": "curl/7.88.1",
+    "ip": "127.0.0.1",
+    "createdAt": "2026-07-12T06:31:31.175Z"
+  },
+  {
+    "id": "evt-mrhf0txx-yu601j",
+    "eventName": "TestEvent",
+    "eventType": "custom",
+    "pixelIds": [
+      "1234567890123456",
+      "9876543210987654"
+    ],
+    "url": "http://localhost:3000/",
+    "referrer": "",
+    "params": {
+      "test": true
+    },
+    "userAgent": "curl/7.88.1",
+    "ip": "127.0.0.1",
+    "createdAt": "2026-07-12T06:31:31.221Z"
+  }
+]

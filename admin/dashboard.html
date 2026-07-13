@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Annkoot Pashu Aahar</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin-pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/theme/eclipse.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/fold/foldgutter.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/dialog/dialog.min.css" />
+</head>
+<body>
+  <nav class="navbar" style="position:static;box-shadow:none;background:rgba(255,255,255,0.95);border-bottom:1px solid rgba(0,0,0,0.08);">
+    <div class="nav-container" style="justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="logo-icon" style="font-size:1.5rem;">📍</span>
+        <div>
+          <span class="logo-text">Annkoot Admin</span>
+          <span class="logo-sub">City Management</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../" class="nav-link">View Website</a>
+        <button id="logoutButton" class="btn-call" type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="admin-shell">
+    <aside class="admin-sidebar">
+      <div style="margin-bottom:24px;">
+        <div class="badge">Admin Tools</div>
+        <h2 style="margin:16px 0 0;font-size:1.15rem;color:var(--gray-900);">Site Management</h2>
+      </div>
+      <div class="admin-sidebar-group-label">Pages</div>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-pages">All Pages</button>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-page-editor" data-page-mode="new">Add New Page</button>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-pages" data-page-filter="trash">Trash</button>
+      <div class="admin-sidebar-group-label" style="margin-top:14px;">Marketing</div>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-tracking">Google Tag &amp; GA4</button>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-meta-pixel">Meta Pixel</button>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-security">Security</button>
+    </aside>
+
+    <section class="admin-main">
+      <div class="admin-panel-header">
+        <div>
+          <div class="badge">Admin Tools</div>
+          <h1 class="section-title" style="margin-bottom:12px;">Site Management Dashboard</h1>
+          <p class="section-subtitle">Manage pages, content, and site settings.</p>
+        </div>
+      </div>
+
+      <div id="adminMessage" style="min-height:20px;margin-bottom:18px;color:var(--green-700);"></div>
+
+      <div id="panel-pages" class="admin-panel-section">
+        <div class="admin-form-panel">
+          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;">
+            <div>
+              <p class="badge">Custom Page Builder</p>
+              <h2 style="margin:12px 0 8px;color:var(--gray-900);">Pages Manager</h2>
+              <p class="section-subtitle">Create unlimited SEO landing pages with custom nested URLs, reusable hero sliders, content sections, FAQs, CTAs, forms, related links, and schema.</p>
+              <p class="field-help" style="margin-top:8px;color:var(--gray-700);">Only pages with status set to Published are visible on the public site; Draft pages remain private in the admin panel.</p>
+            </div>
+            <button type="button" class="btn-primary" id="newCustomPageButton">Add New Page</button>
+          </div>
+        </div>
+
+        <div class="pages-summary-grid" id="pagesSummaryCards"></div>
+
+        <div class="admin-form-panel">
+          <div class="pages-toolbar">
+            <input id="pageSearch" type="text" placeholder="Search pages by title or URL">
+            <select id="pageStatusFilter">
+              <option value="">All Statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="trash">Trash</option>
+            </select>
+            <select id="pageSort">
+              <option value="updated-desc">Updated Newest</option>
+              <option value="updated-asc">Updated Oldest</option>
+              <option value="title-asc">Title A-Z</option>
+              <option value="score-desc">SEO Score High</option>
+            </select>
+            <select id="pageBulkAction">
+              <option value="">Bulk Action</option>
+              <option value="publish">Bulk Publish</option>
+              <option value="draft">Bulk Draft</option>
+              <option value="trash">Bulk Trash</option>
+            </select>
+            <button type="button" class="btn-call" id="applyPageBulkButton">Apply</button>
+          </div>
+        </div>
+
+        <div class="admin-form-panel table-wrapper" style="padding:0;">
+          <table class="admin-table" id="pagesTable">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAllPages"></th>
+                <th>Page Title</th>
+                <th>Custom URL</th>
+                <th>Status</th>
+                <th>Created Date</th>
+                <th>Updated Date</th>
+                <th>SEO Score</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pages-pagination" id="pagesPagination"></div>
+      </div>
+
+      <div id="panel-page-editor" class="admin-panel-section">
+        <div class="admin-form-panel">
+          <div class="page-editor-header">
+            <div>
+              <p class="badge" id="pageEditorMode">Add New Page</p>
+              <h2 id="pageEditorTitle" style="margin:12px 0 8px;color:var(--gray-900);">Custom Page Editor</h2>
+              <p class="section-subtitle">Use the existing Annkoot design system to build SEO landing pages without creating HTML files.</p>
+            </div>
+            <div class="admin-panel-actions">
+              <span id="pageSaveState" class="page-save-state">No changes</span>
+              <button type="button" class="btn-call" id="previewCustomPageButton">Preview Page</button>
+              <button type="button" class="btn-primary" id="saveCustomPageButton">Save Page</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-form-panel" style="padding:18px;">
+          <div class="page-editor-tabs">
+            <button type="button" class="admin-tab page-tab active" data-page-tab="page-tab-basic">Basic</button>
+            <button type="button" class="admin-tab page-tab" data-page-tab="page-tab-hero">Hero Slider</button>
+            <button type="button" class="admin-tab page-tab" data-page-tab="page-tab-sections">Content Sections</button>
+            <button type="button" class="admin-tab page-tab" data-page-tab="page-tab-related">Internal Links</button>
+            <button type="button" class="admin-tab page-tab" data-page-tab="page-tab-seo">SEO</button>
+            <button type="button" class="admin-tab page-tab" data-page-tab="page-tab-schema">Schema</button>
+          </div>
+        </div>
+
+        <div id="page-tab-basic" class="page-editor-tab active admin-form-panel">
+          <h3>Basic Page Information</h3>
+          <div class="admin-input-grid">
+            <input id="customPageTitle" type="text" placeholder="Page Title">
+            <input id="customPagePath" type="text" placeholder="/custom-url or /nested/custom-url">
+            <select id="customPageStatus">
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+              <option value="scheduled">Scheduled</option>
+            </select>
+            <input id="customPageAuthor" type="text" placeholder="Author">
+            <input id="customPagePublishDate" type="text" placeholder="Publish Date">
+            <label class="admin-check"><input id="customPageFeatured" type="checkbox"> Featured Page</label>
+          </div>
+          <textarea id="customPageExcerpt" class="admin-textarea" placeholder="Page Excerpt"></textarea>
+          <p class="field-help">URLs may be nested, for example /annkoot-pashu-ahar/cattle-feed-dealership. Reserved website routes are blocked automatically.</p>
+          <p class="field-help" style="color:var(--gray-700);">Remember: Draft pages do not appear on the public website until saved and marked Published.</p>
+        </div>
+
+        <div id="page-tab-hero" class="page-editor-tab admin-form-panel">
+          <h3>Existing Hero Section / Hero Slider</h3>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="pageHeroEnabled" type="checkbox" checked> Enable Hero</label>
+            <select id="pageHeroType"><option value="slider">Hero Slider</option><option value="single">Single Hero</option></select>
+          </div>
+          <div id="pageHeroSlides" class="page-builder-list"></div>
+          <button type="button" class="btn-primary" id="addHeroSlideButton">+ Add Slide</button>
+        </div>
+
+        <div id="page-tab-sections" class="page-editor-tab admin-form-panel">
+          <h3>Unlimited Content Sections</h3>
+          <div class="page-section-actions">
+            <button type="button" class="btn-primary" data-add-section="richText">+ Add Content Section</button>
+            <button type="button" class="btn-call" data-add-section="imageText">+ Image + Text</button>
+            <button type="button" class="btn-call" data-add-section="cta">+ CTA</button>
+            <button type="button" class="btn-call" data-add-section="faq">+ FAQ</button>
+            <button type="button" class="btn-call" data-add-section="form">+ Existing Form</button>
+            <button type="button" class="btn-call" data-add-section="code">+ Raw HTML/CSS Code Section</button>
+          </div>
+          <div id="pageSections" class="page-builder-list"></div>
+        </div>
+
+        <div id="page-tab-related" class="page-editor-tab admin-form-panel">
+          <h3>Internal Linking</h3>
+          <label class="admin-check"><input id="relatedEnabled" type="checkbox" checked> Show related content section on frontend</label>
+          <div class="related-grid">
+            <div><h4>Related Products</h4><div id="relatedProducts"></div></div>
+            <div><h4>Related Pages</h4><div id="relatedPages"></div></div>
+          </div>
+        </div>
+
+        <div id="page-tab-seo" class="page-editor-tab admin-form-panel">
+          <h3>SEO Management</h3>
+          <div class="admin-input-grid">
+            <input id="seoTitle" type="text" placeholder="SEO Title">
+            <div class="keyword-field-group">
+              <input id="focusKeyword" type="text" placeholder="Add focus keywords, press Enter or comma">
+              <div id="focusKeywordsChips" class="keyword-chips"></div>
+            </div>
+            <input id="secondaryKeywords" type="text" placeholder="Secondary Keywords">
+            <input id="canonicalUrl" type="text" placeholder="Canonical URL">
+            <select id="robotsIndex"><option value="index">Index</option><option value="noindex">Noindex</option></select>
+            <select id="robotsFollow"><option value="follow">Follow</option><option value="nofollow">Nofollow</option></select>
+            <input id="ogTitle" type="text" placeholder="OG Title">
+            <div class="image-uploader-field"><input id="ogImage" type="text" placeholder="OG Image"><button type="button" class="btn-call upload-image-button" data-target="ogImage">Upload</button></div>
+            <input id="twitterTitle" type="text" placeholder="Twitter Title">
+            <div class="image-uploader-field"><input id="twitterImage" type="text" placeholder="Twitter Image"><button type="button" class="btn-call upload-image-button" data-target="twitterImage">Upload</button></div>
+          </div>
+          <textarea id="metaDescription" class="admin-textarea" placeholder="Meta Description"></textarea>
+          <textarea id="ogDescription" class="admin-textarea" placeholder="OG Description"></textarea>
+          <textarea id="twitterDescription" class="admin-textarea" placeholder="Twitter Description"></textarea>
+          <div class="seo-live-grid">
+            <div class="google-preview"><small>Google Search Preview</small><h4 id="googlePreviewTitle">SEO Title</h4><p id="googlePreviewUrl">/custom-url</p><p id="googlePreviewDesc">Meta description preview.</p></div>
+            <div id="seoAuditPanel" class="seo-audit-panel"></div>
+          </div>
+          <div id="seoAnalysisPanel" class="seo-analysis-panel"></div>
+          <p class="field-help">The SEO score is a basic checklist and does not guarantee Google rankings.</p>
+        </div>
+
+        <div id="page-tab-schema" class="page-editor-tab admin-form-panel">
+          <h3>Schema / JSON-LD</h3>
+          <div class="schema-grid">
+            <label><input id="schemaWebPage" type="checkbox" checked> WebPage</label>
+            <label><input id="schemaArticle" type="checkbox"> Article</label>
+            <label><input id="schemaBreadcrumb" type="checkbox" checked> BreadcrumbList</label>
+            <label><input id="schemaFaqPage" type="checkbox" checked> FAQPage when FAQs exist</label>
+            <label><input id="schemaOrganization" type="checkbox" checked> Organization reference</label>
+            <label><input id="schemaLocalBusiness" type="checkbox"> LocalBusiness</label>
+          </div>
+          <textarea id="customJsonLd" class="admin-textarea code-textarea" placeholder='Optional custom JSON-LD. Must be valid JSON.'></textarea>
+        </div>
+      </div>
+
+      <div id="panel-meta-pixel" class="admin-panel-section">
+        <div class="admin-form-panel">
+          <p class="badge">Marketing</p>
+          <h2 style="margin:12px 0 8px;color:var(--gray-900);">Meta Pixel Manager</h2>
+          <p class="section-subtitle">Add one or more Meta Pixels. When enabled, the base pixel code + noscript fallback + runtime is auto-injected into every public page. Standard events (PageView, ViewContent, Lead, Contact, Search) plus scroll depth, time-on-page, WhatsApp / phone / button clicks fire automatically. Server-side Conversion API is optional.</p>
+          <div class="page-editor-tabs" style="margin-top:16px;">
+            <button type="button" class="admin-tab mpx-tab active" data-mpx-tab="mpx-tab-pixels">Pixels</button>
+            <button type="button" class="admin-tab mpx-tab" data-mpx-tab="mpx-tab-settings">Settings</button>
+            <button type="button" class="admin-tab mpx-tab" data-mpx-tab="mpx-tab-custom">Custom Events</button>
+            <button type="button" class="admin-tab mpx-tab" data-mpx-tab="mpx-tab-events">Event Manager</button>
+            <button type="button" class="admin-tab mpx-tab" data-mpx-tab="mpx-tab-analytics">Analytics</button>
+            <button type="button" class="admin-tab mpx-tab" data-mpx-tab="mpx-tab-helper">Pixel Helper</button>
+          </div>
+        </div>
+
+        <div id="mpx-tab-pixels" class="mpx-tab-panel admin-form-panel active">
+          <h3>Meta Pixels</h3>
+          <p class="field-help">Meta Pixel IDs are 10-20 digit numbers. Higher priority pixels fire first.</p>
+          <div class="admin-input-grid" style="grid-template-columns:1fr 1fr;">
+            <input id="mpxPixelName" type="text" placeholder="Pixel Name (e.g. Main Website Pixel)" data-testid="mpx-pixel-name">
+            <input id="mpxPixelId" type="text" placeholder="Pixel ID (10-20 digits)" data-testid="mpx-pixel-id">
+            <input id="mpxBusinessName" type="text" placeholder="Business Name">
+            <input id="mpxPriority" type="number" min="0" max="100" value="10" placeholder="Priority (0-100)">
+            <select id="mpxStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select>
+            <input id="mpxNotes" type="text" placeholder="Notes (optional)">
+          </div>
+          <div style="display:flex;gap:12px;margin-top:14px;">
+            <button id="mpxAddPixelButton" class="btn-primary" type="button" data-testid="mpx-add-pixel-btn">Add Pixel</button>
+            <span id="mpxPixelsMessage" style="align-self:center;color:var(--gray-600);"></span>
+          </div>
+          <div class="admin-form-panel table-wrapper" style="padding:0;margin-top:18px;">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Pixel ID</th><th>Business</th><th>Status</th><th>Priority</th><th>Updated</th><th>Actions</th></tr></thead>
+              <tbody id="mpxPixelsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mpx-tab-settings" class="mpx-tab-panel admin-form-panel">
+          <h3>Global Meta Pixel Settings</h3>
+          <label class="admin-check"><input id="mpxEnabled" type="checkbox" data-testid="mpx-enabled"> Enable Meta Pixel site-wide</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="mpxAutoStandardEvents" type="checkbox" checked> Auto-fire standard events (PageView, ViewContent, Search)</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="mpxTrackScrollDepth" type="checkbox" checked> Track scroll depth (25 / 50 / 75 / 100%)</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="mpxTrackTimeOnPage" type="checkbox" checked> Track time on page (30 / 60 / 120 s)</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="mpxTrackWhatsApp" type="checkbox" checked> Track WhatsApp clicks</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="mpxTrackPhoneCalls" type="checkbox" checked> Track click-to-call</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="mpxRequireConsent" type="checkbox"> Require cookie consent before tracking (GDPR)</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="mpxTestMode" type="checkbox"> Test mode (adds test_event_code to CAPI calls)</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="mpxDebugMode" type="checkbox"> Debug mode (console.log every event)</label>
+          <h4 style="margin-top:22px;">Conversion API (optional)</h4>
+          <p class="field-help">Server-side events are sent when access token is set. Get one at Business Settings → System Users → Generate Token.</p>
+          <div class="admin-input-grid" style="grid-template-columns:1fr 1fr;">
+            <input id="mpxCapiToken" type="password" placeholder="CAPI Access Token" autocomplete="off">
+            <input id="mpxCapiTestCode" type="text" placeholder="Test Event Code (optional)">
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;">
+            <button id="mpxSaveSettingsButton" class="btn-primary" type="button" data-testid="mpx-save-settings-btn">Save Settings</button>
+            <span id="mpxSettingsMessage" style="align-self:center;color:var(--gray-600);"></span>
+          </div>
+        </div>
+
+        <div id="mpx-tab-custom" class="mpx-tab-panel admin-form-panel">
+          <h3>Custom Event Builder</h3>
+          <p class="field-help">Create events that fire on click, form submit, page load, or scroll depth. Combine with a URL rule (supports <code>*</code> wildcard) to scope by page.</p>
+          <div class="admin-input-grid" style="grid-template-columns:1fr 1fr;">
+            <input id="mpxCeName" type="text" placeholder="Event Name (e.g. DealerInquiry)">
+            <select id="mpxCeTrigger">
+              <option value="click">Click on CSS selector</option>
+              <option value="form_submit">Form submit on CSS selector</option>
+              <option value="page_load">Page load</option>
+              <option value="url_visit">URL visit</option>
+              <option value="scroll_depth">Scroll depth reached</option>
+            </select>
+            <input id="mpxCeSelector" type="text" placeholder="CSS Selector (for click / form_submit)">
+            <input id="mpxCeUrlRule" type="text" placeholder="URL Rule (e.g. /products/* or /blog/)">
+            <input id="mpxCeScrollPct" type="number" min="1" max="100" placeholder="Scroll % (for scroll_depth)">
+            <label class="admin-check"><input id="mpxCeEnabled" type="checkbox" checked> Enabled</label>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:14px;">
+            <button id="mpxAddCustomEventButton" class="btn-primary" type="button">Add Custom Event</button>
+            <span id="mpxCustomMessage" style="align-self:center;color:var(--gray-600);"></span>
+          </div>
+          <div class="admin-form-panel table-wrapper" style="padding:0;margin-top:18px;">
+            <table class="admin-table">
+              <thead><tr><th>Event</th><th>Trigger</th><th>Selector / URL rule</th><th>Enabled</th><th>Updated</th><th>Actions</th></tr></thead>
+              <tbody id="mpxCustomEventsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mpx-tab-events" class="mpx-tab-panel admin-form-panel">
+          <h3>Event Log</h3>
+          <div class="pages-toolbar" style="grid-template-columns:repeat(3,1fr) auto;">
+            <select id="mpxEventsRange">
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="last_7" selected>Last 7 days</option>
+              <option value="last_30">Last 30 days</option>
+            </select>
+            <button type="button" class="btn-call" id="mpxRefreshEventsButton">Refresh</button>
+            <button type="button" class="btn-call" id="mpxExportCsvButton">Export CSV</button>
+            <button type="button" class="btn-call" id="mpxExportJsonButton">Export JSON</button>
+          </div>
+          <div class="admin-form-panel table-wrapper" style="padding:0;margin-top:16px;">
+            <table class="admin-table">
+              <thead><tr><th>When</th><th>Event</th><th>Type</th><th>URL</th><th>Pixels</th></tr></thead>
+              <tbody id="mpxEventsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mpx-tab-analytics" class="mpx-tab-panel admin-form-panel">
+          <h3>Analytics Snapshot</h3>
+          <div class="pages-summary-grid" id="mpxAnalyticsCards"></div>
+          <h4 style="margin-top:22px;">Event breakdown</h4>
+          <div class="admin-form-panel table-wrapper" style="padding:0;">
+            <table class="admin-table">
+              <thead><tr><th>Event Name</th><th>Count</th></tr></thead>
+              <tbody id="mpxAnalyticsBreakdownBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="mpx-tab-helper" class="mpx-tab-panel admin-form-panel">
+          <h3>Pixel Helper</h3>
+          <p class="field-help">Quick sanity checks. For full validation, install the official <a href="https://chrome.google.com/webstore/detail/meta-pixel-helper/fdgfkebogiimcoedlicjlajpkdmockpc" target="_blank" rel="noopener noreferrer">Meta Pixel Helper</a> Chrome extension.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="mpxTestEventButton" data-testid="mpx-test-event-btn">Send Test Event</button>
+            <button type="button" class="btn-call" id="mpxVerifyInstallButton">Verify Installation</button>
+          </div>
+          <pre id="mpxHelperOutput" style="margin-top:16px;padding:14px;background:#0f172a;color:#e2e8f0;border-radius:12px;font-size:.86rem;min-height:100px;white-space:pre-wrap;word-break:break-word;"></pre>
+        </div>
+      </div>
+
+      <div id="panel-security" class="admin-panel-section active">
+        <div class="admin-form-panel">
+          <h3>Change Admin Password</h3>
+          <p style="color:var(--gray-600);margin-bottom:18px;">Update your admin password for secure access.</p>
+          <div class="admin-input-grid">
+            <input id="adminOldPassword" type="password" placeholder="Current Password" autocomplete="current-password">
+            <input id="adminNewPassword" type="password" placeholder="New Password" autocomplete="new-password">
+            <input id="adminConfirmPassword" type="password" placeholder="Confirm New Password" autocomplete="new-password">
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;">
+            <button id="changePasswordButton" class="btn-primary" type="button">Update Password</button>
+          </div>
+          <p id="passwordChangeMessage" style="min-height:24px;margin-top:14px;color:var(--green-700);"></p>
+        </div>
+      </div>
+
+      <div id="panel-tracking" class="admin-panel-section">
+        <div class="admin-form-panel">
+          <p class="badge">Analytics</p>
+          <h2 style="margin:12px 0 8px;color:var(--gray-900);">Google Tag &amp; Analytics</h2>
+          <p class="section-subtitle">Site-wide tracking. Enter a GA4 Measurement ID (<code>G-XXXXXXXXXX</code>) and/or a Google Tag Manager Container ID (<code>GTM-XXXXXXX</code>). When enabled, the snippets are injected into every page — static pages (home, products, about, dealership, gallery, product details) and every custom page — without touching HTML files.</p>
+          <div class="admin-input-grid" style="margin-top:18px;">
+            <input id="trackingGa4Id" type="text" placeholder="GA4 Measurement ID (e.g. G-XXXXXXXXXX)" autocomplete="off">
+            <input id="trackingGtmId" type="text" placeholder="GTM Container ID (e.g. GTM-XXXXXXX)" autocomplete="off">
+          </div>
+          <label class="admin-check" style="margin-top:12px;"><input id="trackingEnabled" type="checkbox"> Enable tracking site-wide</label>
+          <label class="admin-check" style="margin-top:6px;"><input id="trackingAnonymizeIp" type="checkbox" checked> Anonymize IP in GA4 (recommended)</label>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;">
+            <button id="saveTrackingButton" class="btn-primary" type="button" data-testid="save-tracking-btn">Save Tracking Settings</button>
+            <span id="trackingSaveState" class="page-save-state">Loading...</span>
+          </div>
+          <p id="trackingMessage" style="min-height:24px;margin-top:12px;color:var(--green-700);"></p>
+          <div class="admin-form-panel" style="margin-top:20px;padding:14px 18px;background:#f8fafc;">
+            <strong>How to find your IDs:</strong>
+            <ul style="margin:8px 0 0 20px;color:var(--gray-700);">
+              <li>GA4: Google Analytics → Admin → Data Streams → Web → Measurement ID.</li>
+              <li>GTM: <a href="https://tagmanager.google.com" target="_blank" rel="noopener noreferrer">tagmanager.google.com</a> → Container Settings → Container ID.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- City editor removed -->
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/fold/foldcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/fold/foldgutter.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/fold/xml-fold.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/search/searchcursor.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/search/search.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/dialog/dialog.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/addon/edit/matchbrackets.min.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-pages.js"></script>
+  <script src="../js/admin-meta-pixel.js"></script>
+</body>
+</html>

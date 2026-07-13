@@ -1,0 +1,37 @@
+.detail-main{padding-top:86px;background:linear-gradient(180deg,#f8fafc 0%,#fefefe 100%)}
+.detail-container{max-width:1120px;margin:0 auto;padding:0 24px}
+.detail-head{padding:34px 0 24px}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--green-700);font-weight:700;margin-bottom:18px}
+.detail-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start}
+.detail-image-wrap{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:20px;box-shadow:var(--shadow-md)}
+.detail-image-wrap img{width:100%;height:360px;object-fit:contain}
+.detail-kicker{font-size:.82rem;font-weight:700;letter-spacing:1px;color:var(--green-700);text-transform:uppercase;margin-bottom:8px}
+.detail-info h1{font-family:var(--font-display);font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.16;margin-bottom:12px;color:var(--gray-900)}
+.detail-desc{font-size:1rem;color:var(--gray-700);line-height:1.8;margin-bottom:14px}
+.detail-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.detail-pills span{padding:7px 12px;border-radius:999px;background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.18);font-size:.82rem;font-weight:600;color:var(--green-700)}
+.detail-actions{display:flex;gap:12px;flex-wrap:wrap}
+.detail-content{padding:10px 0 70px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab-btn{padding:10px 16px;border:1px solid #d1d5db;background:#fff;border-radius:999px;font-weight:700;color:var(--gray-700)}
+.tab-btn.active{background:var(--green-600);color:#fff;border-color:var(--green-600)}
+.tab-panel{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;box-shadow:var(--shadow-sm)}
+.tab-panel.active{display:block}
+.tab-panel h3{margin-bottom:10px;color:var(--gray-900)}
+.tab-panel p,.tab-panel li{color:var(--gray-700);line-height:1.8}
+.tab-panel ul{padding-left:18px;display:grid;gap:8px}
+.faq-block{margin-top:24px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px}
+.faq-block h3{margin-bottom:12px}
+.faq-item{border-top:1px solid #f0f2f5}
+.faq-item:first-of-type{border-top:none}
+.faq-q{width:100%;text-align:left;padding:14px 0;font-weight:700;color:var(--gray-800);background:none;border:none}
+.faq-a{display:none;padding:0 0 14px;color:var(--gray-600);line-height:1.8}
+.faq-item.open .faq-a{display:block}
+
+@media(max-width:900px){
+  .detail-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .detail-main{padding-top:96px}
+  .detail-container{padding:0 16px}
+}

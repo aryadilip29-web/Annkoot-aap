@@ -1,0 +1,20 @@
+[
+  {
+    "id": "audit-mrd6cgq5-pgjdkb",
+    "action": "Page Created",
+    "pageId": "page-mrd6cgpq-g5mppl",
+    "pageTitle": "cattle Feed manufacturer",
+    "customPath": "/cattl",
+    "createdAt": "2026-07-09T07:17:32.717Z",
+    "ip": "127.0.0.1"
+  },
+  {
+    "id": "audit-mrd6df6z-xuuko3",
+    "action": "Page Updated",
+    "pageId": "page-mrd6cgpq-g5mppl",
+    "pageTitle": "cattle Feed manufacturer",
+    "customPath": "/cattle-feed-manuacfturer",
+    "createdAt": "2026-07-09T07:18:17.387Z",
+    "ip": "127.0.0.1"
+  }
+]

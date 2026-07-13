@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "testMode": false,
+  "debugMode": false,
+  "requireConsent": false,
+  "autoStandardEvents": true,
+  "trackScrollDepth": true,
+  "trackTimeOnPage": true,
+  "trackWhatsApp": true,
+  "trackPhoneCalls": true,
+  "capiAccessToken": "",
+  "capiTestEventCode": "",
+  "updatedAt": "2026-07-12T06:31:10.641Z"
+}

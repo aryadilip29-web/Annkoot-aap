@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Annkoot Pashu Aahar</title>
+  <meta name="description" content="Detailed product view with nutrition highlights, benefits, feeding tips, and inquiry actions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/product-detail.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <main class="detail-main" id="detailRoot">
+    <section class="detail-head">
+      <div class="detail-container">
+        <a class="back-link" href="/products.html">← Back to Products</a>
+        <div class="detail-grid">
+          <div class="detail-image-wrap">
+            <img id="productImage" src="" alt="Product image">
+          </div>
+          <div class="detail-info">
+            <p class="detail-kicker" id="productTag"></p>
+            <h1 id="productName"></h1>
+    <!--        <p class="detail-meta" id="productAvailability"></p>-->
+            <p class="detail-desc" id="productDescription"></p>
+            <div class="detail-pills" id="productHighlights"></div>
+            <div class="detail-actions">
+              <button type="button" class="dealership-apply-trigger" data-dealership-form-trigger>Apply For Dealership</button>
+              <a class="btn-call" href="tel:+919795988988">Call Sales</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-content">
+      <div class="detail-container">
+        <div class="tabs" id="detailTabs">
+          <button class="tab-btn active" data-tab="overview">Overview</button>
+          <button class="tab-btn" data-tab="benefits">Benefits</button>
+          <button class="tab-btn" data-tab="feeding">Feeding Guide</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-overview">
+          <h3>Product Overview</h3>
+          <p id="overviewText"></p>
+        </div>
+
+        <div class="tab-panel" id="tab-benefits">
+          <h3>Key Benefits</h3>
+          <ul id="benefitsList"></ul>
+        </div>
+
+        <div class="tab-panel" id="tab-feeding">
+          <h3>Feeding Guidance</h3>
+          <ul id="feedingList"></ul>
+        </div>
+
+        <div class="faq-block">
+          <h3>Frequently Asked Questions</h3>
+          <div class="faq-item">
+            <button class="faq-q">How quickly can results be observed?</button>
+            <div class="faq-a">Most farmers report visible improvements in appetite, activity, and productivity within a short feeding cycle when used consistently.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Can this feed be mixed with local ration?</button>
+            <div class="faq-a">Yes. Follow recommended feeding quantities and maintain gradual transitions for stable digestion and better outcomes.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">How can I place bulk orders?</button>
+            <div class="faq-a">Use Enquiry Now for dealer or bulk requirements, or connect directly via call for faster support.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <link rel="stylesheet" href="/css/dealership-form.css">
+  <script src="/js/site-config.js"></script>
+  <script src="/js/products-data.js"></script>
+ <!-- <script src="/js/cities-data.js"></script>-->
+  <script src="/js/product-detail.js"></script>
+  <script src="/js/dealership-form.js"></script>
+</body>
+</html>

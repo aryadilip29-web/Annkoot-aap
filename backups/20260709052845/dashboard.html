@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Annkoot Pashu Aahar</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" style="position:static;box-shadow:none;background:rgba(255,255,255,0.95);border-bottom:1px solid rgba(0,0,0,0.08);">
+    <div class="nav-container" style="justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="logo-icon" style="font-size:1.5rem;">📍</span>
+        <div>
+          <span class="logo-text">Annkoot Admin</span>
+          <span class="logo-sub">City Management</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="/" class="nav-link">View Website</a>
+        <button id="logoutButton" class="btn-call" type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="admin-shell">
+    <aside class="admin-sidebar">
+      <div style="margin-bottom:24px;">
+        <div class="badge">📍 City Management</div>
+        <h2 style="margin:16px 0 0;font-size:1.15rem;color:var(--gray-900);">Manage city landing pages</h2>
+      </div>
+      <button type="button" class="admin-sidebar-item active" data-panel="panel-cities">All Cities</button>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-add-city">Add City</button>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-editor">General</button>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-security">Security</button>
+      <button type="button" class="admin-sidebar-item" data-section="editor-hero">Hero</button>
+      <button type="button" class="admin-sidebar-item" data-section="editor-content">Content</button>
+      <button type="button" class="admin-sidebar-item" data-section="editor-products">Products</button>
+      <button type="button" class="admin-sidebar-item" data-section="editor-seo">SEO</button>
+      <button type="button" class="admin-sidebar-item" data-section="editor-faq">FAQ</button>
+      <button type="button" class="admin-sidebar-item" data-section="editor-gallery">Gallery</button>
+      <button type="button" class="admin-sidebar-item" data-section="editor-testimonials">Testimonials</button>
+      <button type="button" class="admin-sidebar-item" data-section="editor-nearby">Nearby Cities</button>
+    </aside>
+
+    <section class="admin-main">
+      <div class="admin-panel-header">
+        <div>
+          <div class="badge">Admin Tools</div>
+          <h1 class="section-title" style="margin-bottom:12px;">City Management Dashboard</h1>
+          <p class="section-subtitle">Create, edit, and preview city landing pages using the existing Annkoot design system.</p>
+        </div>
+        <div class="admin-panel-actions">
+          <button id="previewCityButton" class="btn-primary" type="button">Preview City</button>
+          <button id="saveCityButton" class="btn-primary" type="button">Save City</button>
+        </div>
+      </div>
+
+      <div id="adminMessage" style="min-height:20px;margin-bottom:18px;color:var(--green-700);"></div>
+
+      <div id="panel-cities" class="admin-panel-section active">
+        <div class="admin-form-panel">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+            <div style="flex:1;min-width:240px;">
+              <label for="citySearch" style="font-weight:700;color:var(--gray-700);">Search cities</label>
+              <input id="citySearch" class="contact-form" type="search" placeholder="Search by city, state, or slug" style="width:100%;padding:14px 18px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:0.95rem;">
+            </div>
+            <div style="flex:1;min-width:240px;">
+              <label for="cityStateFilter" style="font-weight:700;color:var(--gray-700);">Filter by state</label>
+              <select id="cityStateFilter" style="width:100%;padding:14px 18px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:0.95rem;"></select>
+            </div>
+          </div>
+        </div>
+        <div class="admin-form-panel table-wrapper" style="padding:0;">
+          <table class="admin-table" id="cityTable">
+            <thead>
+              <tr>
+                <th>City</th>
+                <th>State</th>
+                <th>Slug</th>
+                <th>Status</th>
+                <th>Updated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-add-city" class="admin-panel-section">
+        <div class="admin-form-panel">
+          <h3>Create a New City</h3>
+          <div class="admin-input-grid" style="margin-top:20px;">
+            <input id="newCityName" type="text" placeholder="City Name" required>
+            <input id="newCitySlug" type="text" placeholder="URL Slug" required>
+            <input id="newCityState" type="text" placeholder="State" required>
+            <input id="newCityDistrict" type="text" placeholder="District">
+            <input id="newCityPinCode" type="text" placeholder="Pin Code">
+            <input id="newCityMapQuery" type="text" placeholder="Map Query">
+          </div>
+          <textarea id="newCityDescription" class="admin-textarea" placeholder="Short introduction text"></textarea>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;">
+            <select id="newCityStatus" style="padding:14px 18px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:0.95rem;min-width:180px;">
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+            <button id="createCityButton" class="btn-primary" type="button">Create City</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-security" class="admin-panel-section">
+        <div class="admin-form-panel">
+          <h3>Change Admin Password</h3>
+          <p style="color:var(--gray-600);margin-bottom:18px;">Update your admin password for secure access.</p>
+          <div class="admin-input-grid">
+            <input id="adminOldPassword" type="password" placeholder="Current Password" autocomplete="current-password">
+            <input id="adminNewPassword" type="password" placeholder="New Password" autocomplete="new-password">
+            <input id="adminConfirmPassword" type="password" placeholder="Confirm New Password" autocomplete="new-password">
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px;">
+            <button id="changePasswordButton" class="btn-primary" type="button">Update Password</button>
+          </div>
+          <p id="passwordChangeMessage" style="min-height:24px;margin-top:14px;color:var(--green-700);"></p>
+        </div>
+      </div>
+
+      <div id="panel-editor" class="admin-panel-section">
+        <div class="admin-form-panel">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+            <div>
+              <p class="badge">Editor</p>
+              <h2 id="selectedCityTitle" style="margin:12px 0 0;font-size:1.5rem;color:var(--gray-900);">Select a city from All Cities</h2>
+              <p id="selectedCitySubtitle" class="section-subtitle">Load a city to edit its hero, SEO, product availability, and city page content.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <span id="selectedCityStatus" class="badge" style="background:rgba(255,223,186,0.4);color:var(--amber-700);">Draft</span>
+              <button id="openSelectedCityButton" class="btn-call" type="button">Preview Selected</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-form-panel" style="padding:18px 18px 24px;">
+          <div id="editorTabs" style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="admin-tab active" data-editor="editor-general">General</button>
+            <button type="button" class="admin-tab" data-editor="editor-hero">Hero</button>
+            <button type="button" class="admin-tab" data-editor="editor-content">Content</button>
+            <button type="button" class="admin-tab" data-editor="editor-products">Products</button>
+            <button type="button" class="admin-tab" data-editor="editor-seo">SEO</button>
+            <button type="button" class="admin-tab" data-editor="editor-faq">FAQ</button>
+            <button type="button" class="admin-tab" data-editor="editor-gallery">Gallery</button>
+            <button type="button" class="admin-tab" data-editor="editor-testimonials">Testimonials</button>
+            <button type="button" class="admin-tab" data-editor="editor-nearby">Nearby Cities</button>
+          </div>
+        </div>
+
+        <div id="editor-general" class="admin-editor-section active admin-form-panel">
+          <h3>General Information</h3>
+          <div class="admin-input-grid">
+            <input id="cityName" type="text" placeholder="City Name">
+            <input id="citySlug" type="text" placeholder="URL Slug">
+            <input id="cityState" type="text" placeholder="State">
+            <input id="cityDistrict" type="text" placeholder="District">
+            <input id="cityPinCode" type="text" placeholder="Pin Code">
+            <input id="cityMapQuery" type="text" placeholder="Map Query">
+            <select id="cityStatus" style="padding:14px 18px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:0.95rem;">
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="editor-hero" class="admin-editor-section admin-form-panel">
+          <h3>Hero Section</h3>
+          <div class="admin-input-grid">
+            <input id="cityHeroTitle" type="text" placeholder="Hero Title">
+            <input id="cityHeroDescription" type="text" placeholder="Hero Description">
+            <input id="cityBannerImage" type="text" placeholder="Banner Image URL">
+          </div>
+        </div>
+
+        <div id="editor-content" class="admin-editor-section admin-form-panel">
+          <h3>Content</h3>
+          <textarea id="cityIntro" class="admin-textarea" placeholder="Intro text"></textarea>
+          <textarea id="cityLongDescription" class="admin-textarea" placeholder="Long description"></textarea>
+          <textarea id="cityAdditionalContent" class="admin-textarea" placeholder="Additional content"></textarea>
+        </div>
+
+        <div id="editor-products" class="admin-editor-section admin-form-panel">
+          <h3>Products</h3>
+          <p style="color:var(--gray-600);margin-bottom:14px;">Select available products and featured products for this city.</p>
+          <div id="cityProductsCheckboxes" style="display:grid;gap:10px;"></div>
+        </div>
+
+        <div id="editor-seo" class="admin-editor-section admin-form-panel">
+          <h3>SEO</h3>
+          <div class="admin-input-grid">
+            <input id="citySeoTitle" type="text" placeholder="SEO Title">
+            <input id="cityMetaDescription" type="text" placeholder="Meta Description">
+            <input id="cityMetaKeywords" type="text" placeholder="Meta Keywords">
+            <input id="cityCanonical" type="text" placeholder="Canonical URL">
+            <input id="cityRobots" type="text" placeholder="Robots" value="index,follow">
+            <input id="cityOgTitle" type="text" placeholder="OG Title">
+            <input id="cityOgDescription" type="text" placeholder="OG Description">
+            <input id="cityOgImage" type="text" placeholder="OG Image URL">
+            <input id="cityTwitterCard" type="text" placeholder="Twitter Card" value="summary_large_image">
+            <input id="cityTwitterImage" type="text" placeholder="Twitter Image URL">
+            <input id="cityH1" type="text" placeholder="H1">
+            <input id="cityH2" type="text" placeholder="H2">
+            <input id="cityH3" type="text" placeholder="H3">
+          </div>
+        </div>
+
+        <div id="editor-faq" class="admin-editor-section admin-form-panel">
+          <h3>FAQ</h3>
+          <div id="faqEditor" style="display:grid;gap:14px;"></div>
+          <button id="addFaqButton" type="button" class="btn-primary">Add FAQ</button>
+        </div>
+
+        <div id="editor-gallery" class="admin-editor-section admin-form-panel">
+          <h3>Gallery</h3>
+          <div id="galleryEditor" style="display:grid;gap:14px;"></div>
+          <button id="addGalleryButton" type="button" class="btn-primary">Add Gallery Image</button>
+        </div>
+
+        <div id="editor-testimonials" class="admin-editor-section admin-form-panel">
+          <h3>Testimonials</h3>
+          <div id="testimonialEditor" style="display:grid;gap:14px;"></div>
+          <button id="addTestimonialButton" type="button" class="btn-primary">Add Testimonial</button>
+        </div>
+
+        <div id="editor-nearby" class="admin-editor-section admin-form-panel">
+          <h3>Nearby Cities</h3>
+          <div id="nearbyEditor" style="display:grid;gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

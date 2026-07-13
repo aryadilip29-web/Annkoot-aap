@@ -1,0 +1,127 @@
+[
+  {
+    "id": "page-mrd6cgpq-g5mppl",
+    "title": "cattle Feed manufacturer",
+    "slug": "cattle-feed-manuacfturer",
+    "customPath": "/cattle-feed-manuacfturer",
+    "excerpt": "Annkoot Pashu Aahar",
+    "status": "draft",
+    "author": "Admin",
+    "publishDate": "09/06/2026",
+    "featured": false,
+    "hero": {
+      "enabled": true,
+      "type": "slider",
+      "slides": [
+        {
+          "id": "slide-mrd6bwpf-1hpoze",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "India's Largest Cattle Feed Manufacturer",
+          "heading": "Annkoot Pashu Aahar",
+          "highlight": "test 1991",
+          "description": "Premium quality cattle feed for healthier animals and better milk productivity.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        },
+        {
+          "id": "slide-mrd6dpnh-cfueex",
+          "enabled": true,
+          "desktopImage": "/images/Annkoot-All-Products.webp",
+          "mobileImage": "",
+          "imageAlt": "Annkoot Pashu Aahar",
+          "badgeText": "India's Largest Cattle Feed Manufacturer",
+          "heading": "Annkoot Pashu Aahar",
+          "highlight": "1212",
+          "description": "Premium quality cattle feed for healthier animals and better milk productivity.",
+          "primaryText": "View Products",
+          "primaryUrl": "/products",
+          "secondaryText": "Apply For Dealership",
+          "secondaryUrl": "#contact",
+          "textAlign": "left",
+          "overlayColor": "#166534",
+          "overlayOpacity": 0.25
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "section-mrd6bwpf-lbu6lw",
+        "type": "richText",
+        "name": "Content Section",
+        "enabled": true,
+        "heading": "NEW",
+        "subheading": "",
+        "headingAlignment": "left",
+        "settings": {
+          "backgroundColor": "",
+          "textColor": "",
+          "containerWidth": "normal",
+          "layout": "boxed",
+          "topPadding": 60,
+          "bottomPadding": 60,
+          "cssClass": "",
+          "sectionId": ""
+        },
+        "content": "<p>Write your SEO content here. teiwebcn;jsadncvl; WBDLCAJI</p>"
+      }
+    ],
+    "seo": {
+      "title": "cattle Feed manufacturer",
+      "metaDescription": "Annkoot Pashu Aahar",
+      "focusKeyword": "",
+      "secondaryKeywords": "",
+      "canonicalUrl": "/cattl",
+      "robotsIndex": "index",
+      "robotsFollow": "follow",
+      "ogTitle": "cattle Feed manufacturer",
+      "ogDescription": "Annkoot Pashu Aahar",
+      "ogImage": "",
+      "twitterTitle": "cattle Feed manufacturer",
+      "twitterDescription": "Annkoot Pashu Aahar",
+      "twitterImage": ""
+    },
+    "schema": {
+      "webPage": true,
+      "article": false,
+      "breadcrumb": true,
+      "faqPage": true,
+      "organization": true,
+      "localBusiness": false,
+      "customJsonLd": ""
+    },
+    "relatedContent": {
+      "products": [],
+      "cities": [],
+      "blogs": [],
+      "pages": [],
+      "enabled": true
+    },
+    "createdAt": "2026-07-09T07:17:32.702Z",
+    "updatedAt": "2026-07-09T07:19:06.515Z",
+    "publishedAt": "",
+    "trashedAt": "",
+    "seoScore": {
+      "score": 25,
+      "wordCount": 7,
+      "focusKeywordUsage": 0,
+      "internalLinkCount": 0,
+      "imageAltWarnings": 0,
+      "headingWarnings": 0,
+      "warnings": [
+        "SEO title should usually be 30–60 characters.",
+        "Meta description should usually be 120–160 characters.",
+        "Content is short for a landing page.",
+        "Focus keyword was not found in the content.",
+        "Add at least one internal link."
+      ]
+    }
+  }
+]
