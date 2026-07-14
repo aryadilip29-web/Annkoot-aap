@@ -648,6 +648,75 @@ app.post('/api/dealership-leads', async (req, res) => {
   }
 });
 
+// Dealership Landing Page Management Routes
+const DEALERSHIP_PAGE_FILE = path.join(DATA_DIR, 'dealership-page.json');
+
+// Get dealership page configuration
+app.get('/api/admin/dealership-page', (req, res) => {
+  if (!req.cookies || req.cookies[ADMIN_COOKIE_NAME] !== '1') {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  
+  try {
+    if (fs.existsSync(DEALERSHIP_PAGE_FILE)) {
+      const data = JSON.parse(fs.readFileSync(DEALERSHIP_PAGE_FILE, 'utf-8'));
+      res.json(data);
+    } else {
+      res.status(404).json({ error: 'Dealership page not found' });
+    }
+  } catch (error) {
+    console.error('Error reading dealership page:', error);
+    res.status(500).json({ error: 'Failed to load dealership page' });
+  }
+});
+
+// Save dealership page configuration
+app.post('/api/admin/dealership-page', (req, res) => {
+  if (!req.cookies || req.cookies[ADMIN_COOKIE_NAME] !== '1') {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  
+  try {
+    const data = req.body;
+    data.lastModified = new Date().toISOString();
+    
+    // Create backup before overwriting
+    if (fs.existsSync(DEALERSHIP_PAGE_FILE)) {
+      const backupDir = path.join(DATA_DIR, 'backups');
+      fs.mkdirSync(backupDir, { recursive: true });
+      const backupFile = path.join(backupDir, `dealership-page.${Date.now()}.json`);
+      fs.copyFileSync(DEALERSHIP_PAGE_FILE, backupFile);
+    }
+    
+    // Write new data
+    fs.writeFileSync(DEALERSHIP_PAGE_FILE, JSON.stringify(data, null, 2));
+    res.json({ success: true, message: 'Dealership page saved successfully' });
+  } catch (error) {
+    console.error('Error saving dealership page:', error);
+    res.status(500).json({ error: 'Failed to save dealership page' });
+  }
+});
+
+// Get dealership leads (admin view)
+app.get('/api/admin/dealership-leads', (req, res) => {
+  if (!req.cookies || req.cookies[ADMIN_COOKIE_NAME] !== '1') {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  
+  try {
+    const leads = readDealershipLeads();
+    res.json(leads);
+  } catch (error) {
+    console.error('Error reading dealership leads:', error);
+    res.status(500).json({ error: 'Failed to load leads' });
+  }
+});
+
+// Serve dynamic dealership landing page
+app.get('/dealership-landing', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dealership-landing.html'));
+});
+
 app.use((req, res, next) => {
   const blocked = /^\/(?:data|lib|backups|node_modules|tmp)(?:\/|$)|^\/(?:server\.js|package(?:-lock)?\.json|console\.log|stderr\.log|replit\.nix)$/i;
   if (blocked.test(req.path || '')) {
