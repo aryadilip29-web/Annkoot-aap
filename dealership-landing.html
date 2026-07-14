@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Dealership Opportunity | Annkoot Pashu Aahar</title>
+  <meta name="description" id="page-description" content="Join our dealership network">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dealership-landing.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <!-- Hero Carousel Section -->
+  <section id="hero-carousel-section" class="hero-section dealer-hero">
+    <div class="grain-texture"></div>
+    <div class="hero-carousel" id="dealerHeroCarousel"></div>
+    <div class="hero-nav">
+      <button class="hero-arrow dealer-prev" aria-label="Previous">‹</button>
+      <div class="hero-dots" id="dealerHeroDots"></div>
+      <button class="hero-arrow dealer-next" aria-label="Next">›</button>
+    </div>
+  </section>
+
+  <main id="dealership-content">
+    <!-- Trust Statistics Section -->
+    <section id="trust-stats-section" class="section-wrap" style="display:none;">
+      <div class="section-header">
+        <div class="badge"><span class="badge-icon">🏆</span><span class="badge-text">Trust & Excellence</span></div>
+        <h2 class="section-title" id="trust-stats-heading"></h2>
+        <p class="section-subtitle" id="trust-stats-subheading"></p>
+      </div>
+      <div id="trust-stats-grid" class="stats-grid"></div>
+      <div id="trust-stats-cta"></div>
+    </section>
+
+    <!-- Investment Section -->
+    <section id="investment-section" class="section-wrap muted" style="display:none;">
+      <div class="section-header">
+        <div class="badge" id="investment-badge"></div>
+        <h2 class="section-title" id="investment-heading"></h2>
+        <p class="section-subtitle" id="investment-subheading"></p>
+      </div>
+      <div class="investment-content">
+        <div class="investment-card">
+          <div class="investment-highlight">
+            <span class="investment-amount" id="investment-amount"></span>
+            <span class="investment-package" id="investment-package"></span>
+          </div>
+          <p class="investment-description" id="investment-description"></p>
+          <ul class="investment-benefits" id="investment-benefits"></ul>
+        </div>
+      </div>
+      <div id="investment-cta"></div>
+    </section>
+
+    <!-- Dynamic Content Sections -->
+    <div id="content-sections-container"></div>
+
+    <!-- Products Carousel Section -->
+    <section id="products-section" class="section-wrap" style="display:none;">
+      <div class="section-header">
+        <div class="badge"><span class="badge-icon">🛍️</span><span class="badge-text">Our Products</span></div>
+        <h2 class="section-title" id="products-heading"></h2>
+        <p class="section-subtitle" id="products-subheading"></p>
+      </div>
+      <div id="products-carousel" class="products-carousel"></div>
+      <div id="products-cta"></div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos-section" class="section-wrap muted" style="display:none;">
+      <div class="section-header">
+        <div class="badge"><span class="badge-icon">🎥</span><span class="badge-text">Videos</span></div>
+        <h2 class="section-title" id="videos-heading"></h2>
+        <p class="section-subtitle" id="videos-subheading"></p>
+      </div>
+      <div id="videos-grid" class="videos-grid"></div>
+      <div id="videos-cta"></div>
+    </section>
+
+    <!-- Quality Section -->
+    <section id="quality-section" class="section-wrap" style="display:none;">
+      <div class="section-header">
+        <div class="badge"><span class="badge-icon">✨</span><span class="badge-text">Quality</span></div>
+        <h2 class="section-title" id="quality-heading"></h2>
+        <p class="section-subtitle" id="quality-subheading"></p>
+      </div>
+      <div id="quality-grid" class="quality-grid"></div>
+      <div id="quality-cta"></div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline-section" class="section-wrap muted" style="display:none;">
+      <div class="section-header">
+        <div class="badge"><span class="badge-icon">📅</span><span class="badge-text">Our Journey</span></div>
+        <h2 class="section-title" id="timeline-heading"></h2>
+        <p class="section-subtitle" id="timeline-subheading"></p>
+      </div>
+      <div id="timeline-container" class="timeline-container"></div>
+      <div id="timeline-cta"></div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials-section" class="section-wrap" style="display:none;">
+      <div class="section-header">
+        <div class="badge"><span class="badge-icon">💬</span><span class="badge-text">Success Stories</span></div>
+        <h2 class="section-title" id="testimonials-heading"></h2>
+        <p class="section-subtitle" id="testimonials-subheading"></p>
+      </div>
+      <div id="testimonials-carousel" class="testimonials-carousel"></div>
+      <div id="testimonials-cta"></div>
+    </section>
+
+    <!-- Dealership Application Form -->
+    <section id="dealership-application-form" class="section-wrap form-section">
+      <div class="section-header">
+        <div class="badge"><span class="badge-icon">📝</span><span class="badge-text">Apply Now</span></div>
+        <h2 class="section-title" id="form-heading"></h2>
+        <p class="section-subtitle" id="form-subheading"></p>
+      </div>
+      <div class="form-container">
+        <form id="dealership-form" class="dealership-form">
+          <input type="hidden" id="lead-source-section" name="leadSource" value="direct">
+          <div class="form-grid">
+            <input type="text" name="name" placeholder="Full Name *" required>
+            <input type="tel" name="mobile" placeholder="Mobile Number *" pattern="[6-9][0-9]{9}" required>
+            <input type="tel" name="whatsapp" placeholder="WhatsApp Number *" pattern="[0-9]{10}" required>
+            <input type="text" name="state" placeholder="State *" required>
+            <input type="text" name="district" placeholder="District *" required>
+            <input type="text" name="city" placeholder="City *" required>
+            <input type="text" name="pincode" placeholder="PIN Code *" pattern="[0-9]{6}" required>
+            <input type="text" name="occupation" placeholder="Current Business">
+            <select name="investment" required>
+              <option value="">Investment Budget *</option>
+              <option value="2.5-5">₹2.5 Lakhs – ₹5 Lakhs</option>
+              <option value="5+">Above ₹5 Lakhs</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary" id="form-submit-btn">Secure My Dealership Opportunity</button>
+          <p id="form-message" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Custom HTML Injection Point -->
+    <div id="custom-html-container"></div>
+  </main>
+
+  <!-- Sticky Mobile CTA -->
+  <div id="sticky-mobile-cta" class="sticky-mobile-cta">
+    <button id="sticky-call-btn" class="sticky-btn sticky-call">📞 Call</button>
+    <button id="sticky-whatsapp-btn" class="sticky-btn sticky-whatsapp">💬 WhatsApp</button>
+    <button id="sticky-apply-btn" class="sticky-btn sticky-apply">Apply Now</button>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- Custom CSS Injection -->
+  <style id="custom-css-injection"></style>
+
+  <!-- Scripts -->
+  <script src="/js/site-config.js"></script>
+  <script src="/js/products-data.js"></script>
+  <script src="/js/dealership-landing.js"></script>
+  
+  <!-- Custom JS Injection -->
+  <script id="custom-js-injection"></script>
+</body>
+</html>

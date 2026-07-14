@@ -678,25 +678,504 @@
   // Public API
   window.dealershipAdmin = {
     init: initDealershipAdmin,
-    editHeroSlide: (id) => console.log('Edit hero slide:', id),
-    deleteHeroSlide: (id) => console.log('Delete hero slide:', id),
-    editTrustStat: (id) => console.log('Edit trust stat:', id),
-    deleteTrustStat: (id) => console.log('Delete trust stat:', id),
-    editContentSection: (id) => console.log('Edit section:', id),
-    deleteContentSection: (id) => console.log('Delete section:', id),
-    editVideo: (id) => console.log('Edit video:', id),
-    deleteVideo: (id) => console.log('Delete video:', id),
-    editQualityCard: (id) => console.log('Edit quality card:', id),
-    deleteQualityCard: (id) => console.log('Delete quality card:', id),
-    editTimelineEntry: (id) => console.log('Edit timeline:', id),
-    deleteTimelineEntry: (id) => console.log('Delete timeline:', id),
-    editTestimonial: (id) => console.log('Edit testimonial:', id),
-    deleteTestimonial: (id) => console.log('Delete testimonial:', id),
+    editHeroSlide: (id) => dealershipModals.openHeroSlideModal(id),
+    deleteHeroSlide: (id) => deleteHeroSlide(id),
+    editTrustStat: (id) => dealershipModals.openTrustStatModal(id),
+    deleteTrustStat: (id) => deleteTrustStat(id),
+    editContentSection: (id) => dealershipModals.openContentSectionModal(id),
+    deleteContentSection: (id) => deleteContentSection(id),
+    editVideo: (id) => dealershipModals.openVideoModal(id),
+    deleteVideo: (id) => deleteVideo(id),
+    editQualityCard: (id) => dealershipModals.openQualityCardModal(id),
+    deleteQualityCard: (id) => deleteQualityCard(id),
+    editTimelineEntry: (id) => dealershipModals.openTimelineModal(id),
+    deleteTimelineEntry: (id) => deleteTimelineEntry(id),
+    editTestimonial: (id) => dealershipModals.openTestimonialModal(id),
+    deleteTestimonial: (id) => deleteTestimonial(id),
     toggleProduct: toggleProduct
   };
 
-  // Initialize when panel is shown
+  // Delete functions
+  function deleteHeroSlide(id) {
+    if (!confirm('Delete this hero slide?')) return;
+    dealershipData.heroCarousel.slides = dealershipData.heroCarousel.slides.filter(s => s.id !== id);
+    renderHeroSlides();
+    isDirty = true;
+  }
+
+  function deleteTrustStat(id) {
+    if (!confirm('Delete this statistic?')) return;
+    dealershipData.trustStatistics.stats = dealershipData.trustStatistics.stats.filter(s => s.id !== id);
+    renderTrustStats();
+    isDirty = true;
+  }
+
+  function deleteContentSection(id) {
+    if (!confirm('Delete this section?')) return;
+    dealershipData.contentSections = dealershipData.contentSections.filter(s => s.id !== id);
+    renderContentSections();
+    isDirty = true;
+  }
+
+  function deleteVideo(id) {
+    if (!confirm('Delete this video?')) return;
+    dealershipData.videoSection.videos = dealershipData.videoSection.videos.filter(v => v.id !== id);
+    renderVideos();
+    isDirty = true;
+  }
+
+  function deleteQualityCard(id) {
+    if (!confirm('Delete this quality card?')) return;
+    dealershipData.qualitySection.cards = dealershipData.qualitySection.cards.filter(c => c.id !== id);
+    renderQualityCards();
+    isDirty = true;
+  }
+
+  function deleteTimelineEntry(id) {
+    if (!confirm('Delete this timeline entry?')) return;
+    dealershipData.timeline.entries = dealershipData.timeline.entries.filter(e => e.id !== id);
+    renderTimeline();
+    isDirty = true;
+  }
+
+  function deleteTestimonial(id) {
+    if (!confirm('Delete this testimonial?')) return;
+    dealershipData.testimonials.items = dealershipData.testimonials.items.filter(t => t.id !== id);
+    renderTestimonials();
+    isDirty = true;
+  }
+
+  // Modal Management System
+  window.dealershipModals = {
+    overlay: null,
+    currentCallback: null,
+
+    init() {
+      this.overlay = document.getElementById('dealership-modal-overlay');
+      document.getElementById('modal-save-btn').addEventListener('click', () => {
+        if (this.currentCallback) this.currentCallback();
+      });
+      // Close on overlay click
+      this.overlay.addEventListener('click', (e) => {
+        if (e.target === this.overlay) this.close();
+      });
+      // Close on ESC key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.overlay.classList.contains('active')) this.close();
+      });
+    },
+
+    open(title, bodyHTML, saveCallback) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHTML;
+      this.currentCallback = saveCallback;
+      this.overlay.classList.add('active');
+    },
+
+    close() {
+      this.overlay.classList.remove('active');
+      this.currentCallback = null;
+    },
+
+    // Hero Slide Modal
+    openHeroSlideModal(id) {
+      const slide = dealershipData.heroCarousel.slides.find(s => s.id === id);
+      if (!slide) return;
+
+      const bodyHTML = `
+        <div class="modal-form-grid">
+          <div class="modal-checkbox-group">
+            <input type="checkbox" id="edit-slide-enabled" ${slide.enabled ? 'checked' : ''}>
+            <label for="edit-slide-enabled">Enable This Slide</label>
+          </div>
+          <div class="modal-form-group">
+            <label>Desktop Image URL</label>
+            <input type="text" id="edit-slide-desktop-image" value="${slide.desktopImage || ''}" placeholder="https://...">
+          </div>
+          <div class="modal-form-group">
+            <label>Mobile Image URL</label>
+            <input type="text" id="edit-slide-mobile-image" value="${slide.mobileImage || ''}" placeholder="https://...">
+          </div>
+          <div class="modal-form-group">
+            <label>Headline</label>
+            <input type="text" id="edit-slide-headline" value="${slide.headline || ''}" placeholder="Main headline">
+          </div>
+          <div class="modal-form-group">
+            <label>Subheadline</label>
+            <input type="text" id="edit-slide-subheadline" value="${slide.subheadline || ''}" placeholder="Subheadline">
+          </div>
+          <div class="modal-form-group">
+            <label>Description</label>
+            <textarea id="edit-slide-description" placeholder="Additional description">${slide.description || ''}</textarea>
+          </div>
+          <div class="modal-form-group">
+            <label>Badge Text (Optional)</label>
+            <input type="text" id="edit-slide-badge" value="${slide.badge || ''}" placeholder="e.g., 35 Years Legacy">
+          </div>
+          <div class="modal-form-group">
+            <label>Primary CTA Text</label>
+            <input type="text" id="edit-slide-primary-text" value="${slide.primaryCTA?.text || ''}" placeholder="Apply Now">
+          </div>
+          <div class="modal-form-group">
+            <label>Primary CTA Link</label>
+            <input type="text" id="edit-slide-primary-link" value="${slide.primaryCTA?.link || '#dealership-application-form'}" placeholder="#dealership-application-form">
+          </div>
+          <div class="modal-form-group">
+            <label>Secondary CTA Text (Optional)</label>
+            <input type="text" id="edit-slide-secondary-text" value="${slide.secondaryCTA?.text || ''}" placeholder="Call Now">
+          </div>
+          <div class="modal-form-group">
+            <label>Secondary CTA Link</label>
+            <input type="text" id="edit-slide-secondary-link" value="${slide.secondaryCTA?.link || ''}" placeholder="tel:+919795988988">
+          </div>
+          <div class="modal-form-group">
+            <label>Text Alignment</label>
+            <select id="edit-slide-alignment">
+              <option value="left" ${slide.textAlignment === 'left' ? 'selected' : ''}>Left</option>
+              <option value="center" ${slide.textAlignment === 'center' ? 'selected' : ''}>Center</option>
+              <option value="right" ${slide.textAlignment === 'right' ? 'selected' : ''}>Right</option>
+            </select>
+          </div>
+          <div class="modal-checkbox-group">
+            <input type="checkbox" id="edit-slide-overlay" ${slide.overlay !== false ? 'checked' : ''}>
+            <label for="edit-slide-overlay">Show Dark Overlay</label>
+          </div>
+        </div>
+      `;
+
+      this.open('Edit Hero Slide', bodyHTML, () => {
+        slide.enabled = document.getElementById('edit-slide-enabled').checked;
+        slide.desktopImage = document.getElementById('edit-slide-desktop-image').value;
+        slide.mobileImage = document.getElementById('edit-slide-mobile-image').value;
+        slide.headline = document.getElementById('edit-slide-headline').value;
+        slide.subheadline = document.getElementById('edit-slide-subheadline').value;
+        slide.description = document.getElementById('edit-slide-description').value;
+        slide.badge = document.getElementById('edit-slide-badge').value;
+        slide.primaryCTA.text = document.getElementById('edit-slide-primary-text').value;
+        slide.primaryCTA.link = document.getElementById('edit-slide-primary-link').value;
+        slide.secondaryCTA.text = document.getElementById('edit-slide-secondary-text').value;
+        slide.secondaryCTA.link = document.getElementById('edit-slide-secondary-link').value;
+        slide.textAlignment = document.getElementById('edit-slide-alignment').value;
+        slide.overlay = document.getElementById('edit-slide-overlay').checked;
+        
+        renderHeroSlides();
+        isDirty = true;
+        this.close();
+        showMessage('Hero slide updated!');
+      });
+    },
+
+    // Trust Stat Modal
+    openTrustStatModal(id) {
+      const stat = dealershipData.trustStatistics.stats.find(s => s.id === id);
+      if (!stat) return;
+
+      const bodyHTML = `
+        <div class="modal-form-grid">
+          <div class="modal-checkbox-group">
+            <input type="checkbox" id="edit-stat-enabled" ${stat.enabled ? 'checked' : ''}>
+            <label for="edit-stat-enabled">Enable This Statistic</label>
+          </div>
+          <div class="modal-form-group">
+            <label>Icon (Emoji)</label>
+            <input type="text" id="edit-stat-icon" value="${stat.icon || ''}" placeholder="🏆" maxlength="2">
+          </div>
+          <div class="modal-form-group">
+            <label>Number</label>
+            <input type="text" id="edit-stat-number" value="${stat.number || ''}" placeholder="35+">
+          </div>
+          <div class="modal-form-group">
+            <label>Label</label>
+            <input type="text" id="edit-stat-label" value="${stat.label || ''}" placeholder="Years of Experience">
+          </div>
+        </div>
+      `;
+
+      this.open('Edit Trust Statistic', bodyHTML, () => {
+        stat.enabled = document.getElementById('edit-stat-enabled').checked;
+        stat.icon = document.getElementById('edit-stat-icon').value;
+        stat.number = document.getElementById('edit-stat-number').value;
+        stat.label = document.getElementById('edit-stat-label').value;
+        
+        renderTrustStats();
+        isDirty = true;
+        this.close();
+        showMessage('Statistic updated!');
+      });
+    },
+
+    // Content Section Modal
+    openContentSectionModal(id) {
+      const section = dealershipData.contentSections.find(s => s.id === id);
+      if (!section) return;
+
+      const cardsHTML = (section.cards || []).map((card, index) => `
+        <div class="modal-card-item" data-card-index="${index}">
+          <input type="text" class="card-icon" value="${card.icon || ''}" placeholder="Icon 🎯" style="width:100%;margin-bottom:8px;">
+          <input type="text" class="card-title" value="${card.title || ''}" placeholder="Card Title" style="width:100%;margin-bottom:8px;">
+          <textarea class="card-description" placeholder="Card Description" style="width:100%;min-height:60px;">${card.description || ''}</textarea>
+          <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:6px 12px;background:#fee;color:#dc2626;border:none;border-radius:6px;cursor:pointer;">Remove Card</button>
+        </div>
+      `).join('');
+
+      const bodyHTML = `
+        <div class="modal-form-grid">
+          <div class="modal-checkbox-group">
+            <input type="checkbox" id="edit-section-enabled" ${section.enabled ? 'checked' : ''}>
+            <label for="edit-section-enabled">Enable This Section</label>
+          </div>
+          <div class="modal-form-group">
+            <label>Section Heading</label>
+            <input type="text" id="edit-section-heading" value="${section.heading || ''}" placeholder="Section Heading">
+          </div>
+          <div class="modal-form-group">
+            <label>Subheading</label>
+            <input type="text" id="edit-section-subheading" value="${section.subheading || ''}" placeholder="Subheading">
+          </div>
+          <div class="modal-form-group">
+            <label>Description</label>
+            <textarea id="edit-section-description" placeholder="Section description">${section.description || ''}</textarea>
+          </div>
+          <div class="modal-form-group">
+            <label>Feature Cards</label>
+            <div class="modal-cards-list" id="section-cards-list">${cardsHTML}</div>
+            <button type="button" class="modal-add-card-btn" onclick="dealershipModals.addSectionCard()">+ Add Feature Card</button>
+          </div>
+        </div>
+      `;
+
+      this.open('Edit Content Section', bodyHTML, () => {
+        section.enabled = document.getElementById('edit-section-enabled').checked;
+        section.heading = document.getElementById('edit-section-heading').value;
+        section.subheading = document.getElementById('edit-section-subheading').value;
+        section.description = document.getElementById('edit-section-description').value;
+        
+        // Collect cards
+        const cards = [];
+        document.querySelectorAll('#section-cards-list .modal-card-item').forEach(item => {
+          cards.push({
+            id: 'card-' + Date.now() + Math.random(),
+            icon: item.querySelector('.card-icon').value,
+            title: item.querySelector('.card-title').value,
+            description: item.querySelector('.card-description').value
+          });
+        });
+        section.cards = cards;
+        
+        renderContentSections();
+        isDirty = true;
+        this.close();
+        showMessage('Section updated!');
+      });
+    },
+
+    addSectionCard() {
+      const container = document.getElementById('section-cards-list');
+      const newCard = document.createElement('div');
+      newCard.className = 'modal-card-item';
+      newCard.innerHTML = `
+        <input type="text" class="card-icon" placeholder="Icon 🎯" style="width:100%;margin-bottom:8px;">
+        <input type="text" class="card-title" placeholder="Card Title" style="width:100%;margin-bottom:8px;">
+        <textarea class="card-description" placeholder="Card Description" style="width:100%;min-height:60px;"></textarea>
+        <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:6px 12px;background:#fee;color:#dc2626;border:none;border-radius:6px;cursor:pointer;">Remove Card</button>
+      `;
+      container.appendChild(newCard);
+    },
+
+    // Video Modal
+    openVideoModal(id) {
+      const video = dealershipData.videoSection.videos.find(v => v.id === id);
+      if (!video) return;
+
+      const bodyHTML = `
+        <div class="modal-form-grid">
+          <div class="modal-checkbox-group">
+            <input type="checkbox" id="edit-video-enabled" ${video.enabled ? 'checked' : ''}>
+            <label for="edit-video-enabled">Enable This Video</label>
+          </div>
+          <div class="modal-form-group">
+            <label>Video Type</label>
+            <select id="edit-video-type">
+              <option value="youtube" ${video.type === 'youtube' ? 'selected' : ''}>YouTube</option>
+              <option value="local" ${video.type === 'local' ? 'selected' : ''}>Local Video</option>
+            </select>
+          </div>
+          <div class="modal-form-group">
+            <label>Video URL</label>
+            <input type="text" id="edit-video-url" value="${video.url || ''}" placeholder="https://www.youtube.com/watch?v=...">
+          </div>
+          <div class="modal-form-group">
+            <label>Thumbnail Image URL (Optional)</label>
+            <input type="text" id="edit-video-thumbnail" value="${video.thumbnail || ''}" placeholder="https://...">
+          </div>
+          <div class="modal-form-group">
+            <label>Video Title</label>
+            <input type="text" id="edit-video-title" value="${video.title || ''}" placeholder="Video Title">
+          </div>
+          <div class="modal-form-group">
+            <label>Description</label>
+            <textarea id="edit-video-description" placeholder="Video description">${video.description || ''}</textarea>
+          </div>
+        </div>
+      `;
+
+      this.open('Edit Video', bodyHTML, () => {
+        video.enabled = document.getElementById('edit-video-enabled').checked;
+        video.type = document.getElementById('edit-video-type').value;
+        video.url = document.getElementById('edit-video-url').value;
+        video.thumbnail = document.getElementById('edit-video-thumbnail').value;
+        video.title = document.getElementById('edit-video-title').value;
+        video.description = document.getElementById('edit-video-description').value;
+        
+        renderVideos();
+        isDirty = true;
+        this.close();
+        showMessage('Video updated!');
+      });
+    },
+
+    // Quality Card Modal
+    openQualityCardModal(id) {
+      const card = dealershipData.qualitySection.cards.find(c => c.id === id);
+      if (!card) return;
+
+      const bodyHTML = `
+        <div class="modal-form-grid">
+          <div class="modal-checkbox-group">
+            <input type="checkbox" id="edit-quality-enabled" ${card.enabled ? 'checked' : ''}>
+            <label for="edit-quality-enabled">Enable This Card</label>
+          </div>
+          <div class="modal-form-group">
+            <label>Icon (Emoji)</label>
+            <input type="text" id="edit-quality-icon" value="${card.icon || ''}" placeholder="🔬" maxlength="2">
+          </div>
+          <div class="modal-form-group">
+            <label>Title</label>
+            <input type="text" id="edit-quality-title" value="${card.title || ''}" placeholder="Quality Point">
+          </div>
+          <div class="modal-form-group">
+            <label>Description</label>
+            <textarea id="edit-quality-description" placeholder="Description">${card.description || ''}</textarea>
+          </div>
+        </div>
+      `;
+
+      this.open('Edit Quality Card', bodyHTML, () => {
+        card.enabled = document.getElementById('edit-quality-enabled').checked;
+        card.icon = document.getElementById('edit-quality-icon').value;
+        card.title = document.getElementById('edit-quality-title').value;
+        card.description = document.getElementById('edit-quality-description').value;
+        
+        renderQualityCards();
+        isDirty = true;
+        this.close();
+        showMessage('Quality card updated!');
+      });
+    },
+
+    // Timeline Entry Modal
+    openTimelineModal(id) {
+      const entry = dealershipData.timeline.entries.find(e => e.id === id);
+      if (!entry) return;
+
+      const bodyHTML = `
+        <div class="modal-form-grid">
+          <div class="modal-checkbox-group">
+            <input type="checkbox" id="edit-timeline-enabled" ${entry.enabled ? 'checked' : ''}>
+            <label for="edit-timeline-enabled">Enable This Entry</label>
+          </div>
+          <div class="modal-form-group">
+            <label>Year</label>
+            <input type="text" id="edit-timeline-year" value="${entry.year || ''}" placeholder="2026">
+          </div>
+          <div class="modal-form-group">
+            <label>Title</label>
+            <input type="text" id="edit-timeline-title" value="${entry.title || ''}" placeholder="Milestone Title">
+          </div>
+          <div class="modal-form-group">
+            <label>Description</label>
+            <textarea id="edit-timeline-description" placeholder="Description">${entry.description || ''}</textarea>
+          </div>
+          <div class="modal-form-group">
+            <label>Image URL (Optional)</label>
+            <input type="text" id="edit-timeline-image" value="${entry.image || ''}" placeholder="https://...">
+          </div>
+        </div>
+      `;
+
+      this.open('Edit Timeline Entry', bodyHTML, () => {
+        entry.enabled = document.getElementById('edit-timeline-enabled').checked;
+        entry.year = document.getElementById('edit-timeline-year').value;
+        entry.title = document.getElementById('edit-timeline-title').value;
+        entry.description = document.getElementById('edit-timeline-description').value;
+        entry.image = document.getElementById('edit-timeline-image').value;
+        
+        renderTimeline();
+        isDirty = true;
+        this.close();
+        showMessage('Timeline entry updated!');
+      });
+    },
+
+    // Testimonial Modal
+    openTestimonialModal(id) {
+      const testimonial = dealershipData.testimonials.items.find(t => t.id === id);
+      if (!testimonial) return;
+
+      const bodyHTML = `
+        <div class="modal-form-grid">
+          <div class="modal-checkbox-group">
+            <input type="checkbox" id="edit-testimonial-enabled" ${testimonial.enabled ? 'checked' : ''}>
+            <label for="edit-testimonial-enabled">Enable This Testimonial</label>
+          </div>
+          <div class="modal-form-group">
+            <label>Dealer Name</label>
+            <input type="text" id="edit-testimonial-name" value="${testimonial.name || ''}" placeholder="Rajesh Kumar">
+          </div>
+          <div class="modal-form-group">
+            <label>Location</label>
+            <input type="text" id="edit-testimonial-location" value="${testimonial.location || ''}" placeholder="Meerut, UP">
+          </div>
+          <div class="modal-form-group">
+            <label>Photo URL</label>
+            <input type="text" id="edit-testimonial-photo" value="${testimonial.photo || ''}" placeholder="https://...">
+          </div>
+          <div class="modal-form-group">
+            <label>Rating (1-5)</label>
+            <input type="number" id="edit-testimonial-rating" value="${testimonial.rating || 5}" min="1" max="5">
+          </div>
+          <div class="modal-form-group">
+            <label>Testimonial Text</label>
+            <textarea id="edit-testimonial-text" placeholder="Testimonial text" style="min-height:120px;">${testimonial.text || ''}</textarea>
+          </div>
+          <div class="modal-form-group">
+            <label>Video URL (Optional)</label>
+            <input type="text" id="edit-testimonial-video" value="${testimonial.videoUrl || ''}" placeholder="https://...">
+          </div>
+        </div>
+      `;
+
+      this.open('Edit Testimonial', bodyHTML, () => {
+        testimonial.enabled = document.getElementById('edit-testimonial-enabled').checked;
+        testimonial.name = document.getElementById('edit-testimonial-name').value;
+        testimonial.location = document.getElementById('edit-testimonial-location').value;
+        testimonial.photo = document.getElementById('edit-testimonial-photo').value;
+        testimonial.rating = parseInt(document.getElementById('edit-testimonial-rating').value);
+        testimonial.text = document.getElementById('edit-testimonial-text').value;
+        testimonial.videoUrl = document.getElementById('edit-testimonial-video').value;
+        
+        renderTestimonials();
+        isDirty = true;
+        this.close();
+        showMessage('Testimonial updated!');
+      });
+    }
+  };
+
+  // Initialize modals when dealership panel is shown
   document.addEventListener('DOMContentLoaded', () => {
+    dealershipModals.init();
+    
     const dealershipPanelBtn = document.querySelector('[data-panel="panel-dealership"]');
     if (dealershipPanelBtn) {
       dealershipPanelBtn.addEventListener('click', () => {

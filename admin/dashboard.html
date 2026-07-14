@@ -739,5 +739,21 @@
   <script src="../js/admin-pages.js"></script>
   <script src="../js/admin-meta-pixel.js"></script>
   <script src="../js/admin-dealership.js"></script>
+
+  <!-- Dealership Edit Modals -->
+  <div id="dealership-modal-overlay" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modal-title">Edit Item</h3>
+        <button type="button" class="modal-close" onclick="dealershipModals.close()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="dealershipModals.close()">Cancel</button>
+        <button type="button" class="btn-primary" id="modal-save-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
