@@ -1,0 +1,366 @@
+{
+  "status": "published",
+  "slug": "/dealership-landing",
+  "customSlug": "",
+  "lastModified": "2026-01-14T10:30:00.000Z",
+  "draft": false,
+  "seo": {
+    "title": "Cattle Feed Dealership Opportunity | Annkoot Pashu Aahar",
+    "metaDescription": "Join Annkoot's growing dealership network. Low investment starting from ₹2.5 Lakhs. Get established brand support, quality products, and attractive business margins.",
+    "focusKeywords": ["cattle feed dealership", "pashu aahar distributorship", "annkoot dealership", "cattle feed business opportunity"],
+    "canonicalUrl": "",
+    "robots": { "index": true, "follow": true },
+    "ogTitle": "Start Your Cattle Feed Dealership with Annkoot Pashu Aahar",
+    "ogDescription": "Join 1500+ dealers across India. Investment starting from ₹2.5 Lakhs. Established brand | Quality products | Business support",
+    "ogImage": "/images/dealership-og.jpg"
+  },
+  "heroCarousel": {
+    "enabled": true,
+    "autoplay": true,
+    "autoplaySpeed": 5000,
+    "slides": [
+      {
+        "id": "hero-1",
+        "enabled": true,
+        "desktopImage": "/images/dealership-hero-1.jpg",
+        "mobileImage": "/images/dealership-hero-1-mobile.jpg",
+        "headline": "Build A Profitable Cattle Feed Business",
+        "subheadline": "Join Annkoot's Growing Dealership Network",
+        "description": "Start your dealership with ₹2.5 Lakhs investment. Get established brand support, quality products, and attractive margins.",
+        "badge": "35 Years Legacy",
+        "primaryCTA": {
+          "text": "Apply For Dealership",
+          "action": "scroll-to-form",
+          "link": "#dealership-application-form"
+        },
+        "secondaryCTA": {
+          "text": "Call Now",
+          "action": "call",
+          "link": "tel:+919795988988"
+        },
+        "whatsappCTA": {
+          "enabled": true,
+          "number": "+919795988988",
+          "message": "Hi, I want to know about Annkoot dealership opportunities"
+        },
+        "textAlignment": "left",
+        "overlay": true
+      }
+    ]
+  },
+  "trustStatistics": {
+    "enabled": true,
+    "heading": "Trusted By Farmers & Dealers Nationwide",
+    "subheading": "Three Decades of Excellence in Cattle Nutrition",
+    "stats": [
+      {
+        "id": "stat-1",
+        "icon": "🏆",
+        "number": "35+",
+        "label": "Years of Industry Experience",
+        "enabled": true
+      },
+      {
+        "id": "stat-2",
+        "icon": "🤝",
+        "number": "1500+",
+        "label": "Active Dealers Nationwide",
+        "enabled": true
+      },
+      {
+        "id": "stat-3",
+        "icon": "👨‍🌾",
+        "number": "50,000+",
+        "label": "Farmers Served",
+        "enabled": true
+      },
+      {
+        "id": "stat-4",
+        "icon": "🏭",
+        "number": "5000 MT",
+        "label": "Monthly Production Capacity",
+        "enabled": true
+      }
+    ],
+    "cta": {
+      "enabled": true,
+      "heading": "Join 1500+ Successful Dealers",
+      "description": "Build your cattle feed business with India's trusted brand",
+      "primaryButtonText": "Apply Now",
+      "primaryButtonAction": "scroll-to-form"
+    }
+  },
+  "investmentSection": {
+    "enabled": true,
+    "heading": "Start Your Dealership With Confidence",
+    "subheading": "Low Investment, High Growth Potential",
+    "badge": "Special Offer",
+    "investment": "₹2.5 Lakhs",
+    "stockPackage": "10-Ton Initial Stock",
+    "description": "Get started with an affordable investment and comprehensive business support. We provide complete guidance from setup to operations.",
+    "benefits": [
+      "Territory-based exclusive dealership",
+      "Competitive business margins",
+      "Marketing & branding support",
+      "Regular product training",
+      "Technical assistance",
+      "Flexible payment terms"
+    ],
+    "cta": {
+      "enabled": true,
+      "heading": "Ready to Start Your Business?",
+      "description": "Secure your territory before it's taken",
+      "primaryButtonText": "Check Availability",
+      "primaryButtonAction": "scroll-to-form"
+    }
+  },
+  "contentSections": [
+    {
+      "id": "section-network",
+      "type": "features",
+      "enabled": true,
+      "order": 1,
+      "heading": "Build A Profitable Dealership Network",
+      "subheading": "Everything You Need To Succeed",
+      "description": "We provide complete business infrastructure and support to help you establish and grow your cattle feed dealership.",
+      "cards": [
+        {
+          "id": "card-1",
+          "icon": "🎯",
+          "title": "Territory Protection",
+          "description": "Get exclusive rights to serve your designated area without competition from other Annkoot dealers"
+        },
+        {
+          "id": "card-2",
+          "icon": "📦",
+          "title": "Quality Products",
+          "description": "Access our complete range of scientifically formulated cattle feed products"
+        },
+        {
+          "id": "card-3",
+          "icon": "📈",
+          "title": "Growth Support",
+          "description": "Benefit from our marketing materials, training programs, and field assistance"
+        },
+        {
+          "id": "card-4",
+          "icon": "💰",
+          "title": "Attractive Margins",
+          "description": "Earn competitive margins with flexible payment terms and volume incentives"
+        }
+      ],
+      "customHTML": "",
+      "customCSS": "",
+      "customJS": "",
+      "cta": {
+        "enabled": true,
+        "heading": "Start Building Your Network Today",
+        "description": "Join a proven business model with 35 years of market trust",
+        "primaryButtonText": "Apply For Dealership",
+        "primaryButtonAction": "scroll-to-form"
+      }
+    }
+  ],
+  "productCarousel": {
+    "enabled": true,
+    "heading": "Premium Product Portfolio",
+    "subheading": "Offer Quality Nutrition To Your Customers",
+    "selectedProducts": [
+      "multi-grain-chokar",
+      "regular-5000",
+      "balanced-pashu-aahar",
+      "super-shakti-pashu-aahar",
+      "dairy-bypass-pashu-aahar"
+    ],
+    "perViewDesktop": 3,
+    "perViewTablet": 2,
+    "perViewMobile": 1,
+    "autoplay": true,
+    "autoplaySpeed": 4000,
+    "arrows": true,
+    "dots": true,
+    "cta": {
+      "enabled": true,
+      "heading": "Sell Premium Products, Build Premium Business",
+      "description": "Access our complete product range with dealer pricing",
+      "primaryButtonText": "Become a Dealer",
+      "primaryButtonAction": "scroll-to-form"
+    }
+  },
+  "videoSection": {
+    "enabled": true,
+    "heading": "See Our Products In Action",
+    "subheading": "Real Results From Real Farms",
+    "videos": [
+      {
+        "id": "video-1",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "thumbnail": "/images/video-thumb-1.jpg",
+        "title": "Product Demonstration",
+        "description": "Watch how our products improve cattle health and productivity",
+        "enabled": true
+      }
+    ],
+    "cta": {
+      "enabled": true,
+      "heading": "Join Our Success Stories",
+      "description": "Help farmers achieve better results with Annkoot products",
+      "primaryButtonText": "Start Your Dealership",
+      "primaryButtonAction": "scroll-to-form"
+    }
+  },
+  "qualitySection": {
+    "enabled": true,
+    "heading": "Quality That Builds Trust",
+    "subheading": "Why Farmers Choose Annkoot",
+    "cards": [
+      {
+        "id": "quality-1",
+        "icon": "🔬",
+        "title": "Scientific Formulation",
+        "description": "Developed by nutrition experts using proven research",
+        "enabled": true
+      },
+      {
+        "id": "quality-2",
+        "icon": "✅",
+        "title": "Quality Ingredients",
+        "description": "Only premium raw materials that meet strict quality standards",
+        "enabled": true
+      },
+      {
+        "id": "quality-3",
+        "icon": "👨‍🌾",
+        "title": "Farmer-First Philosophy",
+        "description": "Every product designed to deliver real farm-level results",
+        "enabled": true
+      },
+      {
+        "id": "quality-4",
+        "icon": "⭐",
+        "title": "35+ Years Experience",
+        "description": "Trusted by generations of farmers and dealers",
+        "enabled": true
+      }
+    ],
+    "cta": {
+      "enabled": true,
+      "heading": "Represent A Brand Farmers Trust",
+      "description": "Build your business on three decades of proven quality",
+      "primaryButtonText": "Apply Now",
+      "primaryButtonAction": "scroll-to-form"
+    }
+  },
+  "timeline": {
+    "enabled": true,
+    "heading": "Our Journey of Excellence",
+    "subheading": "35 Years of Trust & Growth",
+    "entries": [
+      {
+        "id": "timeline-1",
+        "year": "1991",
+        "title": "The Beginning",
+        "description": "Founded with a vision to improve cattle nutrition standards",
+        "image": "",
+        "enabled": true
+      },
+      {
+        "id": "timeline-2",
+        "year": "2005",
+        "title": "Expanding Market Reach",
+        "description": "Established dealership network across multiple states",
+        "image": "",
+        "enabled": true
+      },
+      {
+        "id": "timeline-3",
+        "year": "2020",
+        "title": "Modern Production Facility",
+        "description": "Upgraded to state-of-the-art manufacturing with 5000 MT capacity",
+        "image": "",
+        "enabled": true
+      },
+      {
+        "id": "timeline-4",
+        "year": "2026",
+        "title": "Growing Strong",
+        "description": "1500+ active dealers serving 50,000+ farmers nationwide",
+        "image": "",
+        "enabled": true
+      }
+    ],
+    "cta": {
+      "enabled": true,
+      "heading": "Be Part of Our Future",
+      "description": "Join a legacy of excellence and grow with us",
+      "primaryButtonText": "Secure My Territory",
+      "primaryButtonAction": "scroll-to-form"
+    }
+  },
+  "testimonials": {
+    "enabled": true,
+    "heading": "What Our Dealers Say",
+    "subheading": "Success Stories From Across India",
+    "items": [
+      {
+        "id": "testimonial-1",
+        "name": "Rajesh Kumar",
+        "location": "Meerut, UP",
+        "photo": "/images/dealer-1.jpg",
+        "rating": 5,
+        "text": "Been with Annkoot for 8 years. The product quality and company support have helped me build a strong business. Farmers trust the brand.",
+        "videoUrl": "",
+        "enabled": true
+      },
+      {
+        "id": "testimonial-2",
+        "name": "Vijay Singh",
+        "location": "Lucknow, UP",
+        "photo": "/images/dealer-2.jpg",
+        "rating": 5,
+        "text": "Started with one shop, now have three outlets. Annkoot's consistent quality and fair margins make this business sustainable.",
+        "videoUrl": "",
+        "enabled": true
+      }
+    ],
+    "cta": {
+      "enabled": true,
+      "heading": "Start Your Success Story",
+      "description": "Join successful dealers building profitable businesses",
+      "primaryButtonText": "Become a Dealer",
+      "primaryButtonAction": "scroll-to-form"
+    }
+  },
+  "dealershipForm": {
+    "enabled": true,
+    "heading": "Apply For Dealership",
+    "subheading": "Fill the form below and our team will contact you within 24 hours",
+    "formId": "dealership-application-form",
+    "submitButtonText": "Secure My Dealership Opportunity",
+    "successMessage": "Thank you! We'll contact you within 24 hours to discuss your dealership application.",
+    "leadSourceTracking": true
+  },
+  "stickyMobileCTA": {
+    "enabled": true,
+    "callButton": {
+      "enabled": true,
+      "text": "Call",
+      "number": "+919795988988"
+    },
+    "whatsappButton": {
+      "enabled": true,
+      "text": "WhatsApp",
+      "number": "+919795988988",
+      "message": "Hi, I'm interested in Annkoot dealership"
+    },
+    "applyButton": {
+      "enabled": true,
+      "text": "Apply Now",
+      "action": "scroll-to-form"
+    }
+  },
+  "customHTML": "",
+  "customCSS": "",
+  "customJS": ""
+}

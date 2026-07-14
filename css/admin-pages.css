@@ -25,6 +25,12 @@
 .builder-card-actions button{padding:7px 11px;border-radius:999px;border:1px solid rgba(0,0,0,.08);background:#fff;cursor:pointer;font-weight:700}
 .builder-card-body{display:grid;gap:14px;padding:18px}
 .builder-card.collapsed .builder-card-body{display:none}
+
+.dealership-tab-panel{display:none}
+.dealership-tab-panel.active{display:block}
+.code-editor-panel{display:none}
+.code-editor-panel.active{display:block}
+.code-tab.active{background:var(--green-600);color:#fff}
 .builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .rich-editor{border:1.5px solid var(--gray-200);border-radius:14px;overflow:hidden;background:#fff}
 .rich-toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#f8fafc;border-bottom:1px solid var(--gray-200)}

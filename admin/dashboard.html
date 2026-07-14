@@ -38,6 +38,8 @@
       <button type="button" class="admin-sidebar-item" data-panel="panel-pages">All Pages</button>
       <button type="button" class="admin-sidebar-item" data-panel="panel-page-editor" data-page-mode="new">Add New Page</button>
       <button type="button" class="admin-sidebar-item" data-panel="panel-pages" data-page-filter="trash">Trash</button>
+      <div class="admin-sidebar-group-label" style="margin-top:14px;">Dealership</div>
+      <button type="button" class="admin-sidebar-item" data-panel="panel-dealership">Dealership Landing Page</button>
       <div class="admin-sidebar-group-label" style="margin-top:14px;">Marketing</div>
       <button type="button" class="admin-sidebar-item" data-panel="panel-tracking">Google Tag &amp; GA4</button>
       <button type="button" class="admin-sidebar-item" data-panel="panel-meta-pixel">Meta Pixel</button>
@@ -370,6 +372,311 @@
         </div>
       </div>
 
+      <div id="panel-dealership" class="admin-panel-section">
+        <div class="admin-form-panel">
+          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;">
+            <div>
+              <p class="badge">Dealership Management</p>
+              <h2 style="margin:12px 0 8px;color:var(--gray-900);">Dealership Landing Page</h2>
+              <p class="section-subtitle">Manage your complete dealership landing page with hero carousel, content sections, product showcase, testimonials, and lead form.</p>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <button type="button" class="btn-call" id="previewDealershipButton">Preview Page</button>
+              <button type="button" class="btn-primary" id="saveDealershipButton">Save & Publish</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-form-panel" style="padding:18px;">
+          <div class="page-editor-tabs">
+            <button type="button" class="admin-tab dealership-tab active" data-dealership-tab="dealer-tab-dashboard">Dashboard</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-hero">Hero Carousel</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-trust">Trust Statistics</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-investment">Investment Offer</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-sections">Content Sections</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-products">Products Carousel</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-videos">Videos</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-quality">Quality Section</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-timeline">Timeline</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-testimonials">Testimonials</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-form">Dealership Form</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-code">Custom HTML/CSS/JS</button>
+            <button type="button" class="admin-tab dealership-tab" data-dealership-tab="dealer-tab-seo">SEO Settings</button>
+          </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dealer-tab-dashboard" class="dealership-tab-panel active admin-form-panel">
+          <h3>Dealership Page Overview</h3>
+          <div class="pages-summary-grid">
+            <div class="pages-summary-card">
+              <strong id="dealershipStatusBadge">Published</strong>
+              <span>Page Status</span>
+            </div>
+            <div class="pages-summary-card">
+              <strong id="dealershipSectionsCount">8</strong>
+              <span>Active Sections</span>
+            </div>
+            <div class="pages-summary-card">
+              <strong id="dealershipProductsCount">5</strong>
+              <span>Products Shown</span>
+            </div>
+            <div class="pages-summary-card">
+              <strong id="dealershipLeadsCount">0</strong>
+              <span>Total Leads</span>
+            </div>
+          </div>
+          <div style="margin-top:24px;">
+            <h4>Page URL</h4>
+            <div class="admin-input-grid">
+              <input id="dealershipCustomSlug" type="text" placeholder="/dealership-landing" value="/dealership-landing">
+            </div>
+            <p class="field-help">Custom URL for your dealership landing page. Default: /dealership-landing</p>
+          </div>
+          <div style="margin-top:24px;">
+            <h4>Quick Actions</h4>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="document.querySelector('[data-dealership-tab=&quot;dealer-tab-hero&quot;]').click()">Edit Hero Carousel</button>
+              <button type="button" class="btn-call" onclick="document.querySelector('[data-dealership-tab=&quot;dealer-tab-products&quot;]').click()">Manage Products</button>
+              <button type="button" class="btn-call" onclick="document.querySelector('[data-dealership-tab=&quot;dealer-tab-form&quot;]').click()">Configure Form</button>
+              <button type="button" class="btn-call" id="viewDealershipLeads">View Leads</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Carousel Tab -->
+        <div id="dealer-tab-hero" class="dealership-tab-panel admin-form-panel">
+          <h3>Hero Carousel Management</h3>
+          <p class="field-help">Create powerful hero slides with images, headlines, CTAs, and overlay options. All CTAs can connect to the dealership form.</p>
+          <div class="admin-input-grid" style="margin-top:16px;">
+            <label class="admin-check"><input id="dealerHeroEnabled" type="checkbox" checked> Enable Hero Carousel</label>
+            <label class="admin-check"><input id="dealerHeroAutoplay" type="checkbox" checked> Autoplay Slides</label>
+            <input id="dealerHeroSpeed" type="number" min="2000" max="10000" step="500" value="5000" placeholder="Autoplay Speed (ms)">
+          </div>
+          <div id="dealerHeroSlides" class="page-builder-list" style="margin-top:20px;"></div>
+          <button type="button" class="btn-primary" id="addDealerHeroSlide">+ Add Hero Slide</button>
+        </div>
+
+        <!-- Trust Statistics Tab -->
+        <div id="dealer-tab-trust" class="dealership-tab-panel admin-form-panel">
+          <h3>Trust Statistics Section</h3>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="trustStatsEnabled" type="checkbox" checked> Enable Trust Statistics</label>
+            <input id="trustStatsHeading" type="text" placeholder="Section Heading" value="Trusted By Farmers & Dealers Nationwide">
+            <input id="trustStatsSubheading" type="text" placeholder="Section Subheading" value="Three Decades of Excellence">
+          </div>
+          <div id="trustStatsList" class="page-builder-list" style="margin-top:20px;"></div>
+          <button type="button" class="btn-primary" id="addTrustStat">+ Add Statistic</button>
+          <div style="margin-top:24px;border-top:1px solid #e5e7eb;padding-top:20px;">
+            <h4>Section CTA</h4>
+            <div class="admin-input-grid">
+              <label class="admin-check"><input id="trustStatsCTAEnabled" type="checkbox" checked> Show CTA After This Section</label>
+              <input id="trustStatsCTAHeading" type="text" placeholder="CTA Heading">
+              <input id="trustStatsCTADesc" type="text" placeholder="CTA Description">
+              <input id="trustStatsCTAButtonText" type="text" placeholder="Button Text" value="Apply Now">
+            </div>
+          </div>
+        </div>
+
+        <!-- Investment Section Tab -->
+        <div id="dealer-tab-investment" class="dealership-tab-panel admin-form-panel">
+          <h3>Investment & Offer Section</h3>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="investmentEnabled" type="checkbox" checked> Enable Investment Section</label>
+            <input id="investmentHeading" type="text" placeholder="Heading" value="Start Your Dealership With Confidence">
+            <input id="investmentSubheading" type="text" placeholder="Subheading" value="Low Investment, High Growth Potential">
+            <input id="investmentBadge" type="text" placeholder="Badge Text" value="Special Offer">
+            <input id="investmentAmount" type="text" placeholder="Investment Amount" value="₹2.5 Lakhs">
+            <input id="investmentStock" type="text" placeholder="Stock Package" value="10-Ton Initial Stock">
+          </div>
+          <textarea id="investmentDescription" class="admin-textarea" placeholder="Description"></textarea>
+          <div style="margin-top:16px;">
+            <h4>Benefits List</h4>
+            <textarea id="investmentBenefits" class="admin-textarea" placeholder="One benefit per line"></textarea>
+            <p class="field-help">Enter each benefit on a new line</p>
+          </div>
+          <div style="margin-top:24px;border-top:1px solid #e5e7eb;padding-top:20px;">
+            <h4>Section CTA</h4>
+            <div class="admin-input-grid">
+              <label class="admin-check"><input id="investmentCTAEnabled" type="checkbox" checked> Show CTA</label>
+              <input id="investmentCTAHeading" type="text" placeholder="CTA Heading">
+              <input id="investmentCTADesc" type="text" placeholder="CTA Description">
+              <input id="investmentCTAButtonText" type="text" placeholder="Button Text" value="Check Availability">
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Sections Tab -->
+        <div id="dealer-tab-sections" class="dealership-tab-panel admin-form-panel">
+          <h3>Dynamic Content Sections</h3>
+          <p class="field-help">Add custom sections with cards, features, or content. Each section supports HTML/CSS/JS customization and ends with a CTA to the form.</p>
+          <div id="dealerContentSections" class="page-builder-list" style="margin-top:20px;"></div>
+          <button type="button" class="btn-primary" id="addDealerContentSection">+ Add Content Section</button>
+        </div>
+
+        <!-- Products Carousel Tab -->
+        <div id="dealer-tab-products" class="dealership-tab-panel admin-form-panel">
+          <h3>Products Carousel</h3>
+          <p class="field-help">Select products from your existing catalog to display in the dealership page carousel.</p>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="productsCarouselEnabled" type="checkbox" checked> Enable Products Carousel</label>
+            <input id="productsCarouselHeading" type="text" placeholder="Section Heading" value="Premium Product Portfolio">
+            <input id="productsCarouselSubheading" type="text" placeholder="Section Subheading" value="Offer Quality Nutrition">
+            <input id="productsPerViewDesktop" type="number" min="1" max="6" value="3" placeholder="Products per view (Desktop)">
+            <input id="productsPerViewTablet" type="number" min="1" max="4" value="2" placeholder="Products per view (Tablet)">
+            <input id="productsPerViewMobile" type="number" min="1" max="2" value="1" placeholder="Products per view (Mobile)">
+            <label class="admin-check"><input id="productsCarouselAutoplay" type="checkbox" checked> Autoplay</label>
+          </div>
+          <div style="margin-top:20px;">
+            <h4>Select Products to Display</h4>
+            <div id="productsSelectionList" style="display:grid;gap:12px;margin-top:12px;"></div>
+          </div>
+          <div style="margin-top:24px;border-top:1px solid #e5e7eb;padding-top:20px;">
+            <h4>Section CTA</h4>
+            <div class="admin-input-grid">
+              <label class="admin-check"><input id="productsCTAEnabled" type="checkbox" checked> Show CTA</label>
+              <input id="productsCTAHeading" type="text" placeholder="CTA Heading">
+              <input id="productsCTADesc" type="text" placeholder="CTA Description">
+              <input id="productsCTAButtonText" type="text" placeholder="Button Text" value="Become a Dealer">
+            </div>
+          </div>
+        </div>
+
+        <!-- Videos Tab -->
+        <div id="dealer-tab-videos" class="dealership-tab-panel admin-form-panel">
+          <h3>Video Section</h3>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="videoSectionEnabled" type="checkbox" checked> Enable Video Section</label>
+            <input id="videoSectionHeading" type="text" placeholder="Heading" value="See Our Products In Action">
+            <input id="videoSectionSubheading" type="text" placeholder="Subheading" value="Real Results From Real Farms">
+          </div>
+          <div id="videosList" class="page-builder-list" style="margin-top:20px;"></div>
+          <button type="button" class="btn-primary" id="addVideo">+ Add Video</button>
+          <div style="margin-top:24px;border-top:1px solid #e5e7eb;padding-top:20px;">
+            <h4>Section CTA</h4>
+            <div class="admin-input-grid">
+              <label class="admin-check"><input id="videoCTAEnabled" type="checkbox" checked> Show CTA</label>
+              <input id="videoCTAHeading" type="text" placeholder="CTA Heading">
+              <input id="videoCTADesc" type="text" placeholder="CTA Description">
+              <input id="videoCTAButtonText" type="text" placeholder="Button Text">
+            </div>
+          </div>
+        </div>
+
+        <!-- Quality Section Tab -->
+        <div id="dealer-tab-quality" class="dealership-tab-panel admin-form-panel">
+          <h3>Quality Benchmark Section</h3>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="qualitySectionEnabled" type="checkbox" checked> Enable Quality Section</label>
+            <input id="qualitySectionHeading" type="text" placeholder="Heading" value="Quality That Builds Trust">
+            <input id="qualitySectionSubheading" type="text" placeholder="Subheading" value="Why Farmers Choose Annkoot">
+          </div>
+          <div id="qualityCardsList" class="page-builder-list" style="margin-top:20px;"></div>
+          <button type="button" class="btn-primary" id="addQualityCard">+ Add Quality Card</button>
+          <div style="margin-top:24px;border-top:1px solid #e5e7eb;padding-top:20px;">
+            <h4>Section CTA</h4>
+            <div class="admin-input-grid">
+              <label class="admin-check"><input id="qualityCTAEnabled" type="checkbox" checked> Show CTA</label>
+              <input id="qualityCTAHeading" type="text" placeholder="CTA Heading">
+              <input id="qualityCTADesc" type="text" placeholder="CTA Description">
+              <input id="qualityCTAButtonText" type="text" placeholder="Button Text">
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Tab -->
+        <div id="dealer-tab-timeline" class="dealership-tab-panel admin-form-panel">
+          <h3>Company Timeline</h3>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="timelineEnabled" type="checkbox" checked> Enable Timeline</label>
+            <input id="timelineHeading" type="text" placeholder="Heading" value="Our Journey of Excellence">
+            <input id="timelineSubheading" type="text" placeholder="Subheading" value="35 Years of Trust & Growth">
+          </div>
+          <div id="timelineList" class="page-builder-list" style="margin-top:20px;"></div>
+          <button type="button" class="btn-primary" id="addTimelineEntry">+ Add Timeline Entry</button>
+          <div style="margin-top:24px;border-top:1px solid #e5e7eb;padding-top:20px;">
+            <h4>Section CTA</h4>
+            <div class="admin-input-grid">
+              <label class="admin-check"><input id="timelineCTAEnabled" type="checkbox" checked> Show CTA</label>
+              <input id="timelineCTAHeading" type="text" placeholder="CTA Heading">
+              <input id="timelineCTADesc" type="text" placeholder="CTA Description">
+              <input id="timelineCTAButtonText" type="text" placeholder="Button Text">
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonials Tab -->
+        <div id="dealer-tab-testimonials" class="dealership-tab-panel admin-form-panel">
+          <h3>Dealer Testimonials</h3>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="testimonialsEnabled" type="checkbox" checked> Enable Testimonials</label>
+            <input id="testimonialsHeading" type="text" placeholder="Heading" value="What Our Dealers Say">
+            <input id="testimonialsSubheading" type="text" placeholder="Subheading" value="Success Stories From Across India">
+          </div>
+          <div id="testimonialsList" class="page-builder-list" style="margin-top:20px;"></div>
+          <button type="button" class="btn-primary" id="addTestimonial">+ Add Testimonial</button>
+          <div style="margin-top:24px;border-top:1px solid #e5e7eb;padding-top:20px;">
+            <h4>Section CTA</h4>
+            <div class="admin-input-grid">
+              <label class="admin-check"><input id="testimonialsCTAEnabled" type="checkbox" checked> Show CTA</label>
+              <input id="testimonialsCTAHeading" type="text" placeholder="CTA Heading">
+              <input id="testimonialsCTADesc" type="text" placeholder="CTA Description">
+              <input id="testimonialsCTAButtonText" type="text" placeholder="Button Text">
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Settings Tab -->
+        <div id="dealer-tab-form" class="dealership-tab-panel admin-form-panel">
+          <h3>Dealership Application Form</h3>
+          <div class="admin-input-grid">
+            <label class="admin-check"><input id="formEnabled" type="checkbox" checked> Enable Dealership Form</label>
+            <input id="formHeading" type="text" placeholder="Form Heading" value="Apply For Dealership">
+            <input id="formSubheading" type="text" placeholder="Form Subheading" value="Fill the form below...">
+            <input id="formSubmitButtonText" type="text" placeholder="Submit Button Text" value="Secure My Dealership Opportunity">
+            <label class="admin-check"><input id="formSourceTracking" type="checkbox" checked> Enable Lead Source Tracking</label>
+          </div>
+          <textarea id="formSuccessMessage" class="admin-textarea" placeholder="Success Message"></textarea>
+          <p class="field-help">The form uses the anchor ID: #dealership-application-form. All CTAs will scroll to this form.</p>
+        </div>
+
+        <!-- Custom Code Tab -->
+        <div id="dealer-tab-code" class="dealership-tab-panel admin-form-panel">
+          <h3>Custom HTML, CSS & JavaScript</h3>
+          <p class="field-help">Add custom code that applies to the entire dealership landing page. For section-specific code, edit individual sections.</p>
+          <div style="display:flex;gap:12px;margin:16px 0;">
+            <button type="button" class="admin-tab code-tab active" data-code-tab="html-editor">HTML</button>
+            <button type="button" class="admin-tab code-tab" data-code-tab="css-editor">CSS</button>
+            <button type="button" class="admin-tab code-tab" data-code-tab="js-editor">JavaScript</button>
+          </div>
+          <div id="html-editor" class="code-editor-panel active">
+            <textarea id="dealershipCustomHTML" class="admin-textarea code-textarea" style="font-family:monospace;min-height:300px;" placeholder="<!-- Custom HTML -->"></textarea>
+          </div>
+          <div id="css-editor" class="code-editor-panel">
+            <textarea id="dealershipCustomCSS" class="admin-textarea code-textarea" style="font-family:monospace;min-height:300px;" placeholder="/* Custom CSS */"></textarea>
+          </div>
+          <div id="js-editor" class="code-editor-panel">
+            <textarea id="dealershipCustomJS" class="admin-textarea code-textarea" style="font-family:monospace;min-height:300px;" placeholder="// Custom JavaScript"></textarea>
+          </div>
+        </div>
+
+        <!-- SEO Tab -->
+        <div id="dealer-tab-seo" class="dealership-tab-panel admin-form-panel">
+          <h3>SEO Settings</h3>
+          <div class="admin-input-grid">
+            <input id="dealerSEOTitle" type="text" placeholder="SEO Title">
+            <input id="dealerFocusKeywords" type="text" placeholder="Focus Keywords (comma separated)">
+            <input id="dealerCanonicalUrl" type="text" placeholder="Canonical URL">
+            <select id="dealerRobotsIndex"><option value="index">Index</option><option value="noindex">Noindex</option></select>
+            <select id="dealerRobotsFollow"><option value="follow">Follow</option><option value="nofollow">Nofollow</option></select>
+            <input id="dealerOGTitle" type="text" placeholder="OG Title">
+            <input id="dealerOGImage" type="text" placeholder="OG Image URL">
+          </div>
+          <textarea id="dealerMetaDescription" class="admin-textarea" placeholder="Meta Description"></textarea>
+          <textarea id="dealerOGDescription" class="admin-textarea" placeholder="OG Description"></textarea>
+        </div>
+      </div>
+
       <div id="panel-security" class="admin-panel-section active">
         <div class="admin-form-panel">
           <h3>Change Admin Password</h3>
@@ -431,5 +738,6 @@
   <script src="../js/admin.js"></script>
   <script src="../js/admin-pages.js"></script>
   <script src="../js/admin-meta-pixel.js"></script>
+  <script src="../js/admin-dealership.js"></script>
 </body>
 </html>
